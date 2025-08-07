@@ -57,19 +57,19 @@ const Signup = () => {
     const success = await signup(username, password, name, email, department, role)
     setIsLoading(false)
     if (success) {
-      navigate('/dashboard')
+      navigate('/login')
     }
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-purple-50 transition-colors duration-300">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-green-50 transition-colors duration-300">
       <div className="w-full max-w-md">
         <div className="bg-white shadow-xl rounded-2xl px-8 pt-8 pb-10 mb-4 transform transition-all duration-300 hover:shadow-2xl">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
+            <h2 className="text-3xl font-extrabold text-blue-600 mb-2">
               Join Our Team
             </h2>
-            <p className="text-gray-600">
+            <p className="text-blue-500">
               Create your account to get started
             </p>
           </div>

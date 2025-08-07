@@ -95,6 +95,11 @@ export const AuthProvider = ({ children }) => {
 
     return true
   }
+  const logout = () => {
+    setUser(null)
+    localStorage.removeItem('insightAssistUser')
+  }
+
 
   return (
     <AuthContext.Provider
@@ -103,6 +108,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated: !!user,
         login,
         signup,
+        logout,
         error,
         setError,
       }}
