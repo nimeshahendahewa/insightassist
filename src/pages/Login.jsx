@@ -32,8 +32,11 @@ const Login = () => {
         <div className="bg-white shadow-xl rounded-2xl px-8 pt-8 pb-10 mb-4 transform transition-all duration-300 hover:shadow-2xl">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-extrabold text-blue-600 mb-2">
-              Insight Assist
+              SasiaNet 
             </h2>
+            <h7 className="text-3xl font-extrabold text-blue-600 mb-2">
+             Insight Assist
+            </h7>
           </div>
           {error && (
             <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-6 text-sm">
