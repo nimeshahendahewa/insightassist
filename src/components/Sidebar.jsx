@@ -12,6 +12,9 @@ import {
   XIcon,
   LayoutDashboardIcon,
 } from 'lucide-react'
+
+
+
 const Sidebar = ({ isOpen, setIsOpen }) => {
   const { logout } = useAuth()
   const location = useLocation()
@@ -41,6 +44,11 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
       href: '/dashboard/notifications',
       icon: BellIcon,
     },
+    {
+      name: 'Calendar',
+      href: '/dashboard/calendar',
+      icon: BarChartIcon, // You can use any icon you like, e.g. BarChartIcon or another
+},
     {
       name: 'Settings',
       href: '/dashboard/settings',
