@@ -31,12 +31,22 @@ const Login = () => {
       <div className="w-full max-w-md">
         <div className="bg-white shadow-xl rounded-2xl px-8 pt-8 pb-10 mb-4 transform transition-all duration-300 hover:shadow-2xl">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold text-blue-600 mb-2">
-              SasiaNet 
-            </h2>
-            <h7 className="text-3xl font-extrabold text-blue-600 mb-2">
-             Insight Assist
-            </h7>
+            <div className="text-center mb-8">
+              <div className="flex items-center justify-center mb-2">
+                  <img
+                    src="https://media.licdn.com/dms/image/v2/C510BAQHfQKpuLSdqNg/company-logo_200_200/company-logo_200_200/0/1630586201186/sasianet_logo?e=2147483647&v=beta&t=vmilTdxq2b5WpgoEWG-i-pEoYQtggYXdajTuDW7BDjg" 
+                    alt="Logo"
+                    className="h-10 w-10 mr-2"   // height & width of logo + margin
+              />
+              
+              <h2 className="text-3xl font-extrabold text-blue-600 leading-tight">
+                  SasiaNet
+                <br />
+                <span className="text-lg font-medium text-blue-600">
+                  Insight Assist
+                </span>
+              </h2>
+            </div>
           </div>
           {error && (
             <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-6 text-sm">
@@ -128,6 +138,7 @@ const Login = () => {
         </div>
       </div>
     </div>
+      </div>
   )
 }
 export default Login
