@@ -65,14 +65,26 @@ const Signup = () => {
     <div className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-green-50 transition-colors duration-300">
       <div className="w-full max-w-md">
         <div className="bg-white shadow-xl rounded-2xl px-8 pt-8 pb-10 mb-4 transform transition-all duration-300 hover:shadow-2xl">
-          <div className="text-center mb-8">
+          
+          <div className="mb-8">
+            <div className="flex items-center justify-center mb-2">
+              <img
+              src="https://media.licdn.com/dms/image/v2/C510BAQHfQKpuLSdqNg/company-logo_200_200/company-logo_200_200/0/1630586201186/sasianet_logo?e=2147483647&v=beta&t=vmilTdxq2b5WpgoEWG-i-pEoYQtggYXdajTuDW7BDjg"
+              alt="Logo"
+              className="h-5 w-10 mr-2"
+              />
+                <span className="text-2xl font-bold text-blue-600">SasiaNet</span>
+            </div>
+            <div className="text-center">
             <h2 className="text-3xl font-extrabold text-blue-600 mb-2">
-              Join Our Team
+             Join Our Team
             </h2>
             <p className="text-blue-500">
-              Create your account to get started
+               Create your account to get started
             </p>
           </div>
+        </div>
+
           {error && (
             <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-6 text-sm">
               {error}

@@ -11,6 +11,7 @@ import {
   LogOutIcon,
   XIcon,
   LayoutDashboardIcon,
+  CalendarIcon,
 } from 'lucide-react'
 
 
@@ -47,8 +48,8 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     {
       name: 'Calendar',
       href: '/dashboard/calendar',
-      icon: BarChartIcon, // You can use any icon you like, e.g. BarChartIcon or another
-},
+      icon: CalendarIcon, 
+    },
     {
       name: 'Settings',
       href: '/dashboard/settings',
@@ -70,7 +71,12 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
           <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
-                <LayoutDashboardIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                
+                 <img
+                    src="https://media.licdn.com/dms/image/v2/C510BAQHfQKpuLSdqNg/company-logo_200_200/company-logo_200_200/0/1630586201186/sasianet_logo?e=2147483647&v=beta&t=vmilTdxq2b5WpgoEWG-i-pEoYQtggYXdajTuDW7BDjg" 
+                    alt="Logo"
+                    className="h-10 w-10 mr-2"   // height & width of logo + margin
+              />
                 <span className="ml-2 text-lg font-bold text-blue-600 dark:text-blue-400">
                   Insight Assist
                 </span>

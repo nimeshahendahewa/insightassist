@@ -17,13 +17,16 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
       <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
+            
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="p-2 rounded-md text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 lg:hidden"
             >
+              
               <span className="sr-only">Open sidebar</span>
               <MenuIcon size={24} />
             </button>
+           
             <div className="lg:hidden ml-2 text-lg font-semibold text-blue-600 dark:text-blue-400">
               Insight Assist
             </div>
