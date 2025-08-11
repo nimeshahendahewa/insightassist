@@ -10,7 +10,6 @@ import {
   SettingsIcon,
   LogOutIcon,
   XIcon,
-  LayoutDashboardIcon,
   CalendarIcon,
 } from 'lucide-react'
 
