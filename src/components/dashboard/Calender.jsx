@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 // helper: format date as YYYY-MM-DD using local date (avoids timezone shifts)
@@ -62,13 +63,14 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
   const selectedEvents = eventsByDate[selectedKey] || [];
 
   return (
-    <div className={`rounded-xl border ${cardClasses} p-6`}> 
+    <div className={`rounded-xl border ${cardClasses} p-4`}> 
+    <div className={`rounded-xl border ${cardClasses} p-4 max-w-md mx-auto`}> 
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <button onClick={goPrev} className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
             <ChevronLeft size={18} />
           </button>
-          <div className="text-lg font-semibold">{monthLabel}</div>
+          <div className="text-base font-semibold">{monthLabel}</div>
           <button onClick={goNext} className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
             <ChevronRight size={18} />
           </button>
@@ -85,14 +87,14 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
       </div>
 
       {/* Weekday headers */}
-      <div className="grid grid-cols-7 gap-1 mb-2">
+      <div className="grid grid-cols-7 gap-[2px] mb-1">
         {WEEKDAYS.map((d) => (
           <div key={d} className={`text-xs font-medium text-center ${subtleText}`}>{d}</div>
         ))}
       </div>
 
       {/* Calendar grid */}
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 gap-[2px] mb-1">
         {grid.map((dateObj, idx) => {
           const isCurrentMonth = dateObj.getMonth() === currentMonth.getMonth();
           const today = isSameDate(dateObj, new Date());
@@ -104,7 +106,7 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
             <button
               key={idx}
               onClick={() => setSelectedDate(dateObj)}
-              className={`aspect-square p-2 rounded-lg text-left flex flex-col justify-between transition-colors
+              className={`aspect-square p-1.5 rounded-lg text-left flex flex-col justify-between transition-colors
                 ${isCurrentMonth ? 'cursor-pointer' : 'opacity-50 cursor-default'}
                 ${selected ? 'ring-2 ring-blue-500 bg-gradient-to-r from-blue-600 to-blue-100 text-white' : ''}`}
               aria-pressed={selected}
@@ -113,7 +115,7 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
               <div className="flex items-start justify-between">
                 <div className={`text-sm font-medium ${selected ? '' : ''}`}>{dateObj.getDate()}</div>
                 {today && (
-                  <div className="text-xs px-2 py-0.5 rounded-full border border-gray-300 text-gray-700">Today</div>
+                  <div className="text-xs px-0.5 py-0.5 rounded-full border border-gray-300 text-gray-700">Today</div>
                 )}
               </div>
 
@@ -154,5 +156,6 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
         )}
       </div>
     </div>
+  </div>
   );
 }
