@@ -47,7 +47,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     {
       name: 'Calendar',
       href: '/dashboard/calendar',
-      icon: BarChartIcon, // You can use any icon you like, e.g. BarChartIcon or another
+      icon: CalendarIcon, // You can use any icon you like, e.g. BarChartIcon or another
 },
     {
       name: 'Settings',
