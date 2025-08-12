@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 
 const Signup = () => {
-  const [username, setUsername] = useState('')
+  
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [name, setName] = useState('')
@@ -25,11 +25,7 @@ const Signup = () => {
 
   const validateForm = () => {
     const errors = {}
-    if (!username.trim()) {
-      errors.username = 'Username is required'
-    } else if (username.length < 3) {
-      errors.username = 'Username must be at least 3 characters'
-    }
+    
     if (!name.trim()) {
       errors.name = 'Name is required'
     }
@@ -54,7 +50,7 @@ const Signup = () => {
     e.preventDefault()
     if (!validateForm()) return
     setIsLoading(true)
-    const success = await signup(username, password, name, email, department, role)
+    const success = await signup(password, name, email, department, role)
     setIsLoading(false)
     if (success) {
       navigate('/login')
@@ -148,36 +144,6 @@ const Signup = () => {
                 </p>
               )}
             </div>
-
-            <div>
-              <label
-                htmlFor="username"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Username
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <UserIcon size={18} className="text-gray-400" />
-                </div>
-                <input
-                  id="username"
-                  name="username"
-                  type="text"
-                  autoComplete="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className={`appearance-none block w-full pl-10 pr-3 py-2.5 border ${validationErrors.username ? 'border-red-500' : 'border-gray-300'} rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200`}
-                  placeholder="Choose a username"
-                />
-              </div>
-              {validationErrors.username && (
-                <p className="mt-1 text-sm text-red-600">
-                  {validationErrors.username}
-                </p>
-              )}
-            </div>
-
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label
