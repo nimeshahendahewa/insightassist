@@ -8,8 +8,9 @@ import Settings from '../components/dashboard/Settings'
 import Notifications from '../components/dashboard/Notifications'
 import Header from '../components/Header'
 import Calendar from '../components/dashboard/Calender'
+import TeamMembers from '../components/TeamCollaboration/TeamMembers'
 
-import OurTeam from '../components/OurTeam'
+
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -31,7 +32,7 @@ const Dashboard = () => {
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
             <Route path="team" element={<TeamCollaboration />} />
-            <Route path="team/our-team" element={<OurTeam />} />
+            <Route path="team-members" element={<TeamMembers />} />
           </Routes>
         </main>
       </div>
