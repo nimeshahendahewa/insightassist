@@ -1,26 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Users } from 'lucide-react'
-
-const TeamMemberCard = ({ member }) => (
-  <div className="bg-white rounded-lg shadow-md p-4 flex items-center mb-4">
-    <img
-      src={member.photo}
-      alt={member.name}
-      className="w-16 h-16 rounded-full object-cover mr-4"
-    />
-    <div>
-      <h3 className="text-lg font-bold">{member.name}</h3>
-      <p className="text-gray-600">{member.role}</p>
-      <p className="text-gray-500 text-sm">{member.email}</p>
-    </div>
-  </div>
-)
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Users, Folder, Activity, Calendar, Target, MessageCircle } from 'lucide-react';
 
 
 const TeamCollaboration = () => {
-  const navigate = useNavigate()
-  const [team, setTeam] = useState([])
+  const navigate = useNavigate();
+  const [teamCount, setTeamCount] = useState(0);
+  const [projectsCount, setProjectsCount] = useState(0);
+  const [activitiesCount, setActivitiesCount] = useState(0);
+  const [meetingsCount, setMeetingsCount] = useState(0);
+  const [deadlinesCount, setDeadlinesCount] = useState(0);
 
   useEffect(() => {
     // Simulate fetching data from API
@@ -38,6 +27,7 @@ const TeamCollaboration = () => {
       title: 'Team Members',
       description: 'View and manage your team members',
       icon: <Users size={32} className="text-blue-600" />,
+       path: '/dashboard/team-members',
       color: 'bg-blue-100',
       textColor: 'text-blue-800'
     },
@@ -98,43 +88,30 @@ const TeamCollaboration = () => {
   };
 
   return (
-    <div className="p-6">
-      {/* Top Section with Icon and Description */}
-      <div className="bg-gradient-to-r from-blue-600 to-green-600 text-white rounded-xl shadow-lg p-8 flex flex-col items-center relative">
-        <div className="bg-white p-4 rounded-full shadow-md mb-4">
-          <Users size={50} className="text-blue-600" />
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Team Collaboration</h1>
+        <p className="text-gray-600 mb-8">Manage your team, projects, and activities in one place</p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cards.map(card => (
+            <div 
+              key={card.id}
+              className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+              onClick={() => handleCardClick(card.path)}
+            >
+              <div className={`rounded-full p-3 mb-4 ${card.color}`}>
+                {card.icon}
+              </div>
+              <h2 className="text-xl font-semibold text-gray-800 mb-2 text-center">{card.title}</h2>
+              <p className="text-gray-600 text-center mb-4">{card.description}</p>
+              
+            </div>
+          ))}
         </div>
-        <h2 className="text-2xl font-bold mb-2">Team Collaboration</h2>
-        <p className="text-center max-w-xl text-sm">
-          At our company, we believe in the power of teamwork. Our collaboration tools and
-          practices help us connect, share, and innovate together to achieve remarkable results.
-        </p>
-
-        {/* Buttons - stacked vertically on left */}
-        <div className="flex flex-col gap-4 absolute -bottom-40 left-8">
-          <button
-            className="w-400 h-16 bg-gradient-to-r from-blue-600 to-green-600 text-white rounded-lg shadow-md hover:opacity-90 flex items-center justify-center text-sm font-semibold"
-            onClick={() => navigate('/dashboard/team/our-team')}
-          >
-            Our Team
-          </button>
-          <button
-            className="w-400 h-16 bg-gradient-to-r from-blue-600 to-green-600 text-white rounded-lg shadow-md hover:opacity-90 flex items-center justify-center text-sm font-semibold text-center"
-            onClick={() => navigate('/dashboard/team/tools')}
-          >
-            Tools and Techniques
-          </button>
-        </div>
-      </div>
-
-      {/* Push content down to avoid overlap */}
-      <div className="mt-24">
-        {team.map(member => (
-          <TeamMemberCard key={member.id} member={member} />
-        ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default TeamCollaboration
+export default TeamCollaboration;
