@@ -27,6 +27,7 @@ const TeamCollaboration = () => {
       title: 'Team Members',
       description: 'View and manage your team members',
       icon: <Users size={32} className="text-blue-600" />,
+      path: 'team-members',
       color: 'bg-blue-100',
       textColor: 'text-blue-800'
     },
@@ -36,7 +37,7 @@ const TeamCollaboration = () => {
       description: 'Track progress of ongoing projects',
       icon: <Folder size={32} className="text-green-600" />,
      
-      path: '/active-projects',
+      path: 'active-projects',
       color: 'bg-green-100',
       textColor: 'text-green-800'
     },
@@ -46,7 +47,7 @@ const TeamCollaboration = () => {
       description: 'See latest activities from your team',
       icon: <Activity size={32} className="text-purple-600" />,
       
-      path: '/team-activities',
+      path: 'team-activities',
       color: 'bg-purple-100',
       textColor: 'text-purple-800'
     },
@@ -56,7 +57,7 @@ const TeamCollaboration = () => {
       description: 'Schedule and view upcoming meetings',
       icon: <Calendar size={32} className="text-orange-600" />,
       
-      path: '/upcoming-meetings',
+      path: 'upcoming-meetings',
       color: 'bg-orange-100',
       textColor: 'text-orange-800'
     },
@@ -66,7 +67,7 @@ const TeamCollaboration = () => {
       description: 'Plan your team collaboration time',
       icon: <MessageCircle size={32} className="text-indigo-600" />,
       
-      path: '/collaboration-schedule',
+      path: 'collaboration-schedule',
       color: 'bg-indigo-100',
       textColor: 'text-indigo-800'
     },
@@ -76,7 +77,7 @@ const TeamCollaboration = () => {
       description: 'Track important project deadlines',
       icon: <Target size={32} className="text-red-600" />,
       
-      path: '/deadlines',
+      path: 'deadlines',
       color: 'bg-red-100',
       textColor: 'text-red-800'
     }

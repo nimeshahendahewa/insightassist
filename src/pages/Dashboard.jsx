@@ -24,15 +24,14 @@ const Dashboard = () => {
         <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         <main className="flex-1 overflow-y-auto p-4 md:p-6">
           <Routes>
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/team" element={<TeamCollaboration />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/notifications" element={<Notifications />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
+            <Route path="analytics" element={<Analytics />} />
+            <Route path="reports" element={<Reports />} />
             <Route path="team" element={<TeamCollaboration />} />
-            <Route path="/team-members" element={<TeamMembers />} />
+            <Route path="calendar" element={<Calendar />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="team-members" element={<TeamMembers />} />
+            <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
           </Routes>
         </main>
       </div>
