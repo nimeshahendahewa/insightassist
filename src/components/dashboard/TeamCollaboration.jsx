@@ -23,13 +23,80 @@ const TeamCollaboration = () => {
   const [team, setTeam] = useState([])
 
   useEffect(() => {
-    fetch('/api/team')
-      .then(res => res.json())
-      .then(data => setTeam(data))
-      .catch(() => setTeam([]))
-  }, [])
+    // Simulate fetching data from API
+    setTeamCount(8);
+    setProjectsCount(5);
+    setActivitiesCount(12);
+    setMeetingsCount(3);
+    setDeadlinesCount(7);
+  }, []);
 
-  
+  // Card data
+  const cards = [
+    {
+      id: 1,
+      title: 'Team Members',
+      description: 'View and manage your team members',
+      icon: <Users size={32} className="text-blue-600" />,
+      path: '/team-members',
+      color: 'bg-blue-100',
+      textColor: 'text-blue-800'
+    },
+    {
+      id: 2,
+      title: 'Active Projects',
+      description: 'Track progress of ongoing projects',
+      icon: <Folder size={32} className="text-green-600" />,
+     
+      path: '/active-projects',
+      color: 'bg-green-100',
+      textColor: 'text-green-800'
+    },
+    {
+      id: 3,
+      title: 'Recent Team Activities',
+      description: 'See latest activities from your team',
+      icon: <Activity size={32} className="text-purple-600" />,
+      
+      path: '/team-activities',
+      color: 'bg-purple-100',
+      textColor: 'text-purple-800'
+    },
+    {
+      id: 4,
+      title: 'Upcoming Meetings',
+      description: 'Schedule and view upcoming meetings',
+      icon: <Calendar size={32} className="text-orange-600" />,
+      
+      path: '/upcoming-meetings',
+      color: 'bg-orange-100',
+      textColor: 'text-orange-800'
+    },
+    {
+      id: 5,
+      title: 'Collaboration Schedule',
+      description: 'Plan your team collaboration time',
+      icon: <MessageCircle size={32} className="text-indigo-600" />,
+      
+      path: '/collaboration-schedule',
+      color: 'bg-indigo-100',
+      textColor: 'text-indigo-800'
+    },
+    {
+      id: 6,
+      title: 'Deadlines',
+      description: 'Track important project deadlines',
+      icon: <Target size={32} className="text-red-600" />,
+      
+      path: '/deadlines',
+      color: 'bg-red-100',
+      textColor: 'text-red-800'
+    }
+  ];
+
+  const handleCardClick = (path) => {
+    navigate(path);
+  };
 
   return (
     <div className="p-6">

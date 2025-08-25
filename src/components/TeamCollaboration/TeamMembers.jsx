@@ -12,36 +12,36 @@ const TeamMembers = () => {
       const mockData = [
         {
           id: 1,
-          name: 'Sarah Johnson',
+          name: 'WS Perera',
           role: 'Frontend Developer',
-          email: 'sarah@example.com',
-          phone: '+1 (555) 123-4567',
-          location: 'New York, USA',
+          email: 'wsp@gmail.com.com',
+          phone: '0758447777',
+          location: 'COlombo 07',
           status: 'active',
           projects: 4,
-          photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
           id: 2,
           name: 'Michael Chen',
           role: 'UX Designer',
-          email: 'michael@example.com',
-          phone: '+1 (555) 234-5678',
-          location: 'San Francisco, USA',
+          email: 'MC@gmail.com',
+          phone: '0787545555',
+          location: 'Colombo',
           status: 'active',
           projects: 2,
-          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
           id: 3,
           name: 'Emma Wilson',
           role: 'Backend Developer',
-          email: 'emma@example.com',
-          phone: '+1 (555) 345-6789',
-          location: 'London, UK',
+          email: 'EW@gmail.com',
+          phone: '0774583333',
+          location: 'Colombo 01',
           status: 'active',
           projects: 3,
-          photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80'
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         }
       ];
       setTeamMembers(mockData);
@@ -86,7 +86,7 @@ const TeamMembers = () => {
                 </div>
                 
                 <div className="flex items-center text-gray-600">
-                  <Phone size={16} className="mr-2" />
+                  <Phone size={10} className="mr-2" />
                   <span className="text-sm">{member.phone}</span>
                 </div>
                 

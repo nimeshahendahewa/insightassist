@@ -32,7 +32,7 @@ const Dashboard = () => {
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
             <Route path="team" element={<TeamCollaboration />} />
-            <Route path="team/our-team" element={<OurTeam />} />
+            <Route path="team-members" element={<TeamMembers />} />
           </Routes>
         </main>
       </div>
