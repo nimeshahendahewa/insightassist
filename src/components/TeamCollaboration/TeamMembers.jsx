@@ -27,7 +27,7 @@ const TeamMembers = () => {
           role: 'UX Designer',
           email: 'MC@gmail.com',
           phone: '0787545555',
-          location: 'Kandy',
+          location: 'Colombo',
           status: 'active',
           projects: 2,
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
