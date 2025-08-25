@@ -51,50 +51,39 @@ export const AuthProvider = ({ children }) => {
   }
 
   
-  const signup = async (username, password, name, email, department, role) => {
-    setError(null)
-    
-    
-    if (DEMO_USERS.some(
-      (u) => u.username.toLowerCase() === username.toLowerCase(),
-    )) {
-      setError('Username already exists')
-      return false
-    }
-    
-    
-    if (DEMO_USERS.some(
-      (u) => u.email.toLowerCase() === email.toLowerCase(),
-    )) {
-      setError('Email already in use')
-      return false
-    }
+  const signup = async (password, name, email, department, role) => {
+  setError(null);
+  
+  try {
+    const response = await fetch('http://localhost:8080/api/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+        department,
+        role: role || 'User'
+      }),
+    });
 
-    
-    const newUser = {
-      username,
-      name,
-      email,
-      department,
-      role: role || 'User', 
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Registration failed');
     }
 
-    
-    setUser(newUser)
-    localStorage.setItem('insightAssistUser', JSON.stringify(newUser))
-   
-    
-    DEMO_USERS.push({
-      username,
-      password,
-      name,
-      email,
-      department,
-      role: role || 'User',
-    })
-
-    return true
+    const userData = await response.json();
+    setUser(userData);
+    localStorage.setItem('insightAssistUser', JSON.stringify(userData));
+    return true;
+  } catch (err) {
+    setError(err.message);
+    return false;
   }
+};
+
   const logout = () => {
     setUser(null)
     localStorage.removeItem('insightAssistUser')
