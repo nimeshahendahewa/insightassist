@@ -16,9 +16,8 @@ const TeamMembers = () => {
           role: 'Frontend Developer',
           email: 'wsp@gmail.com.com',
           phone: '0758447777',
-          location: 'COlombo 07',
-          status: 'active',
-          projects: 4,
+          location: 'Colombo 07',
+          
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
@@ -28,8 +27,7 @@ const TeamMembers = () => {
           email: 'MC@gmail.com',
           phone: '0787545555',
           location: 'Colombo',
-          status: 'active',
-          projects: 2,
+          
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
@@ -39,10 +37,20 @@ const TeamMembers = () => {
           email: 'EW@gmail.com',
           phone: '0774583333',
           location: 'Colombo 01',
-          status: 'active',
-          projects: 3,
+          
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+         {
+          id: 4,
+          name: 'S.S Bandara',
+          role: 'Backend Developer',
+          email: 'SS@gmail.com',
+          phone: '0774230102',
+          location: 'Kandy',
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         }
+
+
       ];
       setTeamMembers(mockData);
     };
@@ -54,13 +62,17 @@ const TeamMembers = () => {
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center mb-6">
+
+          {/*}
           <button 
             onClick={() => navigate('/dashboard/team')}
             className="flex items-center text-blue-600 hover:text-blue-800 mr-4"
           >
-            <ArrowLeft size={20} className="mr-2" />
-            Back to Team Collaboration
+            <ArrowLeft size={15} className="mr-2" />
+            Back 
           </button>
+          */}
+
           <h1 className="text-3xl font-bold text-gray-800">Team Members</h1>
         </div>
 
@@ -96,14 +108,6 @@ const TeamMembers = () => {
                 </div>
               </div>
               
-              <div className="mt-4 pt-4 border-t border-gray-100 flex justify-between">
-                <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
-                  {member.projects} projects
-                </span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
-                  {member.status}
-                </span>
-              </div>
             </div>
           ))}
         </div>
