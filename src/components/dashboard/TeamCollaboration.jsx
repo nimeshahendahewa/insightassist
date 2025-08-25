@@ -27,7 +27,6 @@ const TeamCollaboration = () => {
       title: 'Team Members',
       description: 'View and manage your team members',
       icon: <Users size={32} className="text-blue-600" />,
-      path: '/team-members',
       color: 'bg-blue-100',
       textColor: 'text-blue-800'
     },
