@@ -48,6 +48,16 @@ const TeamMembers = () => {
           phone: '0774230102',
           location: 'Kandy',
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+
+        {
+          id: 5,
+          name: 'Y.S.Gamage',
+          role: 'UI Designer',
+          email: 'ys@gmail.com',
+          phone: '0774230102',
+          location: 'Galle',
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         }
 
 

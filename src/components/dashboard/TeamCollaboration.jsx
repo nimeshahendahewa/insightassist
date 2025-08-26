@@ -36,7 +36,6 @@ const TeamCollaboration = () => {
       title: 'Active Projects',
       description: 'Track progress of ongoing projects',
       icon: <Folder size={32} className="text-green-600" />,
-     
       path: 'active-projects',
       color: 'bg-green-100',
       textColor: 'text-green-800'
@@ -46,7 +45,6 @@ const TeamCollaboration = () => {
       title: 'Recent Team Activities',
       description: 'See latest activities from your team',
       icon: <Activity size={32} className="text-purple-600" />,
-      
       path: 'team-activities',
       color: 'bg-purple-100',
       textColor: 'text-purple-800'
