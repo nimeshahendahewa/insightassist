@@ -98,6 +98,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     setUser(null)
     localStorage.removeItem('insightAssistUser')
+     window.location.href = '/login'
   }
 
 
