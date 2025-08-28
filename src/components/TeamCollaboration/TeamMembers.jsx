@@ -14,37 +14,38 @@ const TeamMembers = () => {
           id: 1,
           name: 'WS Perera',
           role: 'Frontend Developer',
+          Team: 'Team A',
           email: 'wsp@gmail.com.com',
           phone: '0758447777',
           location: 'Colombo 07',
-          
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
           id: 2,
           name: 'Michael Chen',
           role: 'UX Designer',
-          email: 'MC@gmail.com',
+          Team: 'Team A',
+          email: 'mc@gmail.com',
           phone: '0787545555',
           location: 'Colombo',
-          
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
         {
           id: 3,
           name: 'Emma Wilson',
           role: 'Backend Developer',
-          email: 'EW@gmail.com',
+          Team: 'Team A',
+          email: 'ew@gmail.com',
           phone: '0774583333',
           location: 'Colombo 01',
-          
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         },
          {
           id: 4,
           name: 'S.S Bandara',
           role: 'Backend Developer',
-          email: 'SS@gmail.com',
+          Team: 'Team B',
+          email: 'ss@gmail.com',
           phone: '0774230102',
           location: 'Kandy',
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
@@ -54,13 +55,56 @@ const TeamMembers = () => {
           id: 5,
           name: 'Y.S.Gamage',
           role: 'UI Designer',
+          Team: 'Team B',
           email: 'ys@gmail.com',
           phone: '0774230102',
           location: 'Galle',
           photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+
+        {
+          id: 6,
+          name: 'Narada Bandara',
+          role: 'UI Designer',
+          Team: 'Team C',
+          email: 'nb@gmail.com',
+          phone: '0754238882',
+          location: 'Colombo',
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+
+        {
+          id: 7,
+          name: 'Y.A.G. Bandara',
+          role: 'Backend Developer',
+          Team: 'Team B',
+          email: 'ys@gmail.com',
+          phone: '0774230102',
+          location: 'Galle',
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+
+        {
+          id: 8,
+          name: 'K.K.G.Sumathipala',
+          role: 'Business Analyst',
+          Team: 'Team A',
+          email: 'kkg@gmail.com',
+          phone: '0714530102',
+          location: 'Matale',
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
+        },
+
+        {
+          id: 9,
+          name: 'S.M. Asma',
+          role: 'QA Engineer',
+          Team: 'Team A',
+          email: 'sm@gmail.com',
+          phone: '0775550102',
+          location: 'Ampara',
+          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
         }
-
-
       ];
       setTeamMembers(mockData);
     };
@@ -98,6 +142,7 @@ const TeamMembers = () => {
                 <div>
                   <h2 className="text-xl font-semibold text-gray-800">{member.name}</h2>
                   <p className="text-gray-600">{member.role}</p>
+                  {member.Team && <p className="text-gray-600">Team: {member.Team}</p>}
                 </div>
               </div>
               
