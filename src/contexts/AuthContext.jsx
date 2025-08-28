@@ -2,16 +2,7 @@ import React, { useEffect, useState, createContext, useContext } from 'react'
 
 const AuthContext = createContext(undefined)
 
-const DEMO_USERS = [
-  {
-    username: 'admin',
-    password: 'admin123',
-    name: 'Admin User',
-    email: 'admin@insightassist.com',
-    department: 'administration',
-    role: 'Admin',
-  },
-]
+
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -30,71 +21,68 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (username, password) => {
     setError(null)
-
-    const foundUser = DEMO_USERS.find(
-      (u) =>
-        u.username.toLowerCase() === username.toLowerCase() &&
-        u.password === password,
-    )
-    if (foundUser) {
-      const { password, ...userWithoutPassword } = foundUser
-      setUser(userWithoutPassword)
-      localStorage.setItem(
-        'insightAssistUser',
-        JSON.stringify(userWithoutPassword),
-      )
-      return true
-    } else {
-      setError('Invalid username or password')
+    
+    try {
+      const response = await fetch('http://localhost:8080/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password }),
+      })
+      
+      if (response.ok) {
+        const userData = await response.json()
+        setUser(userData)
+        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
+        return true
+      } else {
+        const errorData = await response.json()
+        setError(errorData.message || 'Invalid username or password')
+        return false
+      }
+    } catch (error) {
+      setError('Network error. Please try again.')
       return false
     }
   }
 
   
-  const signup = async (username, password, name, email, department, role) => {
+   const signup = async (password, name, email, department, role) => {
     setError(null)
     
-    
-    if (DEMO_USERS.some(
-      (u) => u.username.toLowerCase() === username.toLowerCase(),
-    )) {
-      setError('Username already exists')
+    try {
+      const response = await fetch('http://localhost:8080/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          password, 
+          name, 
+          email, 
+          department, 
+          role: role || 'User' 
+        }),
+      })
+      
+      if (response.ok) {
+        const userData = await response.json()
+        setUser(userData)
+        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
+        return true
+      } else {
+        const errorData = await response.json()
+        setError(errorData.message || 'Registration failed')
+        return false
+      }
+    } catch (error) {
+      setError('Network error. Please try again.')
       return false
     }
-    
-    
-    if (DEMO_USERS.some(
-      (u) => u.email.toLowerCase() === email.toLowerCase(),
-    )) {
-      setError('Email already in use')
-      return false
-    }
-
-    
-    const newUser = {
-      username,
-      name,
-      email,
-      department,
-      role: role || 'User', 
-    }
-
-    
-    setUser(newUser)
-    localStorage.setItem('insightAssistUser', JSON.stringify(newUser))
-   
-    
-    DEMO_USERS.push({
-      username,
-      password,
-      name,
-      email,
-      department,
-      role: role || 'User',
-    })
-
-    return true
   }
+    
+    
   const logout = () => {
     setUser(null)
     localStorage.removeItem('insightAssistUser')
