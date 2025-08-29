@@ -113,26 +113,15 @@ const TeamMembers = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center mb-6">
-
-          {/*}
-          <button 
-            onClick={() => navigate('/dashboard/team')}
-            className="flex items-center text-blue-600 hover:text-blue-800 mr-4"
-          >
-            <ArrowLeft size={15} className="mr-2" />
-            Back 
-          </button>
-          */}
-
-          <h1 className="text-3xl font-bold text-gray-800">Team Members</h1>
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Team Members</h1>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {teamMembers.map(member => (
-            <div key={member.id} className="bg-white rounded-xl shadow-md p-6">
+            <div key={member.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
               <div className="flex items-center mb-4">
                 <img
                   src={member.photo}
@@ -140,24 +129,24 @@ const TeamMembers = () => {
                   className="w-16 h-16 rounded-full object-cover mr-4"
                 />
                 <div>
-                  <h2 className="text-xl font-semibold text-gray-800">{member.name}</h2>
-                  <p className="text-gray-600">{member.role}</p>
-                  {member.Team && <p className="text-gray-600">Team: {member.Team}</p>}
+                  <h2 className="text-xl font-semibold text-gray-800 dark:text-white">{member.name}</h2>
+                  <p className="text-gray-600 dark:text-gray-300">{member.role}</p>
+                  {member.Team && <p className="text-gray-600 dark:text-gray-300">Team: {member.Team}</p>}
                 </div>
               </div>
               
               <div className="space-y-3">
-                <div className="flex items-center text-gray-600">
+                <div className="flex items-center text-gray-600 dark:text-gray-300">
                   <Mail size={16} className="mr-2" />
                   <span className="text-sm">{member.email}</span>
                 </div>
                 
-                <div className="flex items-center text-gray-600">
+                <div className="flex items-center text-gray-600 dark:text-gray-300">
                   <Phone size={10} className="mr-2" />
                   <span className="text-sm">{member.phone}</span>
                 </div>
                 
-                <div className="flex items-center text-gray-600">
+                <div className="flex items-center text-gray-600 dark:text-gray-300">
                   <MapPin size={16} className="mr-2" />
                   <span className="text-sm">{member.location}</span>
                 </div>
