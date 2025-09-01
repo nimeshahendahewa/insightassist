@@ -28,55 +28,49 @@ const TeamCollaboration = () => {
       id: 1,
       title: 'Team Members',
       description: 'View and manage your team members',
-      icon: <Users size={32} className="text-blue-600" />,
+      icon: <Users size={32} className="text-blue-600 dark:text-blue-400" />,
       path: '/dashboard/team-members',
-      color: 'bg-blue-100',
-      
+      color: 'bg-blue-100 dark:bg-blue-900/30',
     },
     {
       id: 2,
       title: 'Active Projects',
       description: 'Track progress of ongoing projects',
-      icon: <Folder size={32} className="text-green-600" />,
-      path: 'active-projects',
-      color: 'bg-green-100',
-      
+      icon: <Folder size={32} className="text-green-600 dark:text-green-400" />,
+      path: '/dashboard/active-projects',
+      color: 'bg-green-100 dark:bg-green-900/30',
     },
     {
       id: 3,
       title: 'Recent Team Activities',
       description: 'See latest activities from your team',
-      icon: <Activity size={32} className="text-purple-600" />,
+      icon: <Activity size={32} className="text-purple-600 dark:text-purple-400" />,
       path: 'team-activities',
-      color: 'bg-purple-100',
-      
+      color: 'bg-purple-100 dark:bg-purple-900/30',
     },
     {
       id: 4,
       title: 'Upcoming Meetings',
       description: 'Schedule and view upcoming meetings',
-      icon: <Calendar size={32} className="text-orange-600" />,
+      icon: <Calendar size={32} className="text-orange-600 dark:text-orange-400" />,
       path: 'upcoming-meetings',
-      color: 'bg-orange-100',
-      
+      color: 'bg-orange-100 dark:bg-orange-900/30',
     },
     {
       id: 5,
       title: 'Collaboration Schedule',
       description: 'Plan your team collaboration time',
-      icon: <MessageCircle size={32} className="text-indigo-600" />,
+      icon: <MessageCircle size={32} className="text-indigo-600 dark:text-indigo-400" />,
       path: 'collaboration-schedule',
-      color: 'bg-indigo-100',
-      
+      color: 'bg-indigo-100 dark:bg-indigo-900/30',
     },
     {
       id: 6,
       title: 'Deadlines',
       description: 'Track important project deadlines',
-      icon: <Target size={32} className="text-red-600" />,
+      icon: <Target size={32} className="text-red-600 dark:text-red-400" />,
       path: 'deadlines',
-      color: 'bg-red-100',
-     
+      color: 'bg-red-100 dark:bg-red-900/30',
     }
   ];
 
@@ -103,7 +97,7 @@ const TeamCollaboration = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 relative">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 relative">
       {/* Blur overlay when filters are open */}
       {showFilters && (
         <div 
@@ -115,20 +109,20 @@ const TeamCollaboration = () => {
       {/* Filter Panel */}
       {showFilters && (
         <div className="fixed inset-0 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 w-full max-w-md mx-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-gray-800">Filters</h2>
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-white">Filters</h2>
               <button 
                 onClick={() => setShowFilters(false)}
-                className="p-1 rounded-full hover:bg-gray-100"
+                className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
               >
-                <X size={20} className="text-gray-500" />
+                <X size={20} className="text-gray-500 dark:text-gray-400" />
               </button>
             </div>
             
             {/* Team Filter */}
             <div className="mb-6">
-              <h3 className="text-md font-medium text-gray-700 mb-3">Team</h3>
+              <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Team</h3>
               <div className="space-y-2">
                 {['All Team', 'Team A', 'Team B', 'Team C'].map(team => (
                   <div key={team} className="flex items-center py-2">
@@ -138,9 +132,9 @@ const TeamCollaboration = () => {
                       name="team-filter"
                       checked={teamFilter === team}
                       onChange={() => handleTeamFilterChange(team)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 dark:focus:ring-blue-600 dark:bg-gray-700"
                     />
-                    <label htmlFor={`team-${team}`} className="ml-3 text-gray-700">
+                    <label htmlFor={`team-${team}`} className="ml-3 text-gray-700 dark:text-gray-300">
                       {team}
                     </label>
                   </div>
@@ -150,7 +144,7 @@ const TeamCollaboration = () => {
             
             {/* Project Filter */}
             <div className="mb-6">
-              <h3 className="text-md font-medium text-gray-700 mb-3">Project</h3>
+              <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Project</h3>
               <div className="space-y-2">
                 {['All Projects', 'In progress', 'Completed', 'Delayed'].map(project => (
                   <div key={project} className="flex items-center py-2">
@@ -160,9 +154,9 @@ const TeamCollaboration = () => {
                       name="project-filter"
                       checked={projectFilter === project}
                       onChange={() => handleProjectFilterChange(project)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 dark:focus:ring-blue-600 dark:bg-gray-700"
                     />
-                    <label htmlFor={`project-${project}`} className="ml-3 text-gray-700">
+                    <label htmlFor={`project-${project}`} className="ml-3 text-gray-700 dark:text-gray-300">
                       {project}
                     </label>
                   </div>
@@ -170,10 +164,10 @@ const TeamCollaboration = () => {
               </div>
             </div>
             
-            <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+            <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700">
               <button 
                 onClick={clearFilters}
-                className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Clear All
               </button>
@@ -191,13 +185,13 @@ const TeamCollaboration = () => {
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">Team Collaboration</h1>
-            <p className="text-gray-600">Manage your team, projects, and activities in one place</p>
+            <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Team Collaboration</h1>
+            <p className="text-gray-600 dark:text-gray-400">Manage your team, projects, and activities in one place</p>
           </div>
           
           <button 
             onClick={() => setShowFilters(true)}
-            className="mt-4 md:mt-0 flex items-center px-4 py-2 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 transition-colors"
+            className="mt-4 md:mt-0 flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300"
           >
             <Filter size={18} className="mr-2" />
             Filters
@@ -209,14 +203,14 @@ const TeamCollaboration = () => {
           {cards.map(card => (
             <div 
               key={card.id}
-              className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col items-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               onClick={() => handleCardClick(card.path)}
             >
               <div className={`rounded-full p-3 mb-4 ${card.color}`}>
                 {card.icon}
               </div>
-              <h2 className="text-xl font-semibold text-gray-800 mb-2 text-center">{card.title}</h2>
-              <p className="text-gray-600 text-center mb-4">{card.description}</p>
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
+              <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
             </div>
           ))}
         </div>

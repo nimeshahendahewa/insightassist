@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 // helper: format date as YYYY-MM-DD using local date (avoids timezone shifts)
@@ -56,28 +55,33 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
 
   const monthLabel = currentMonth.toLocaleString(undefined, { month: 'long', year: 'numeric' });
 
+  // Dark mode classes
   const cardClasses = isDarkMode ? 'bg-gray-800 border-gray-700 text-gray-100' : 'bg-white border-gray-200 text-gray-900';
   const subtleText = isDarkMode ? 'text-gray-400' : 'text-gray-500';
+  const hoverBg = isDarkMode ? 'hover:bg-gray-700' : 'hover:bg-gray-100';
+  const todayBadge = isDarkMode ? 'border-gray-600 text-gray-300' : 'border-gray-300 text-gray-700';
+  const eventItem = isDarkMode ? 'border-gray-700 hover:bg-gray-700' : 'border-gray-200 hover:bg-gray-50';
+  const dayBg = isDarkMode ? 'bg-gray-900' : 'bg-gray-50';
+  const dayText = isDarkMode ? 'text-gray-300' : 'text-gray-900';
 
   const selectedKey = formatDateLocal(selectedDate);
   const selectedEvents = eventsByDate[selectedKey] || [];
 
   return (
-    <div className={`rounded-xl border ${cardClasses} p-4`}> 
-    <div className={`rounded-xl border ${cardClasses} p-4 max-w-md mx-auto`}> 
+    <div className={`rounded-xl border ${cardClasses} p-4 max-w-md mx-auto`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <button onClick={goPrev} className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+          <button onClick={goPrev} className={`p-2 rounded ${hoverBg}`}>
             <ChevronLeft size={18} />
           </button>
           <div className="text-base font-semibold">{monthLabel}</div>
-          <button onClick={goNext} className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+          <button onClick={goNext} className={`p-2 rounded ${hoverBg}`}>
             <ChevronRight size={18} />
           </button>
         </div>
 
         <div className="flex items-center gap-2">
-          <button onClick={() => setSelectedDate(new Date())} className="px-3 py-1 rounded border text-sm hover:shadow">
+          <button onClick={() => setSelectedDate(new Date())} className={`px-3 py-1 rounded border text-sm ${hoverBg}`}>
             Today
           </button>
           <button onClick={goToday} className="px-3 py-1 rounded bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm hover:shadow">
@@ -107,15 +111,19 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
               key={idx}
               onClick={() => setSelectedDate(dateObj)}
               className={`aspect-square p-1.5 rounded-lg text-left flex flex-col justify-between transition-colors
-                ${isCurrentMonth ? 'cursor-pointer' : 'opacity-50 cursor-default'}
-                ${selected ? 'ring-2 ring-blue-500 bg-gradient-to-r from-blue-600 to-blue-100 text-white' : ''}`}
+                ${isCurrentMonth ? `${dayBg} ${dayText}` : 'opacity-50 cursor-default'}
+                ${selected 
+                  ? 'ring-2 ring-blue-500 bg-gradient-to-r from-blue-600 to-blue-500 text-white' 
+                  : isDarkMode 
+                    ? 'hover:bg-gray-700' 
+                    : 'hover:bg-gray-100'}`}
               aria-pressed={selected}
               aria-label={`Day ${dateObj.getDate()} ${isCurrentMonth ? '' : '(not in month)'}${dots ? ` - ${dots} events` : ''}`}
             >
               <div className="flex items-start justify-between">
-                <div className={`text-sm font-medium ${selected ? '' : ''}`}>{dateObj.getDate()}</div>
-                {today && (
-                  <div className="text-xs px-0.5 py-0.5 rounded-full border border-gray-300 text-gray-700">Today</div>
+                <div className={`text-sm font-medium ${selected ? 'text-white' : ''}`}>{dateObj.getDate()}</div>
+                {today && !selected && (
+                  <div className={`text-xs px-0.5 py-0.5 rounded-full border ${todayBadge}`}>Today</div>
                 )}
               </div>
 
@@ -133,7 +141,7 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
       </div>
 
       {/* Selected day events */}
-      <div className="mt-4 border-t pt-4">
+      <div className={`mt-4 border-t ${isDarkMode ? 'border-gray-700' : 'border-gray-200'} pt-4`}>
         <div className="flex items-center justify-between mb-2">
           <h4 className="font-semibold">Events — {selectedDate.toDateString()}</h4>
           <div className={`text-sm ${subtleText}`}>{selectedEvents.length} item(s)</div>
@@ -144,18 +152,21 @@ export default function Calendar({ isDarkMode = false, events = [], onEventClick
         ) : (
           <ul className="space-y-2">
             {selectedEvents.map(ev => (
-              <li key={ev.id} className="p-3 rounded-lg border hover:shadow cursor-pointer" onClick={() => onEventClick && onEventClick(ev)}>
+              <li 
+                key={ev.id} 
+                className={`p-3 rounded-lg border ${eventItem} transition-colors cursor-pointer`} 
+                onClick={() => onEventClick && onEventClick(ev)}
+              >
                 <div className="flex items-center justify-between">
                   <div className="font-medium">{ev.title}</div>
-                  <div className="text-xs text-gray-500">{ev.time || ''}</div>
+                  <div className={`text-xs ${subtleText}`}>{ev.time || ''}</div>
                 </div>
-                {ev.description && <div className="text-sm text-gray-500 mt-1">{ev.description}</div>}
+                {ev.description && <div className={`text-sm ${subtleText} mt-1`}>{ev.description}</div>}
               </li>
             ))}
           </ul>
         )}
       </div>
     </div>
-  </div>
   );
 }

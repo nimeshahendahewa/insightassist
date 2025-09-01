@@ -9,6 +9,7 @@ import Notifications from '../components/dashboard/Notifications'
 import Header from '../components/Header'
 import Calendar from '../components/dashboard/Calender'
 import TeamMembers from '../components/TeamCollaboration/TeamMembers'
+import ActiveProjects from '../components/TeamCollaboration/ActiveProjects'
 
 
 
@@ -31,6 +32,7 @@ const Dashboard = () => {
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />
             <Route path="team-members" element={<TeamMembers />} />
+            <Route path="active-projects" element={<ActiveProjects />} />
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
           </Routes>
         </main>
