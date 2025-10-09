@@ -1,205 +1,302 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Folder, ArrowLeft, Calendar, Users, Target, BarChart3 } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { ArrowLeft, Folder, Calendar, Users, Target, AlertCircle, CheckCircle, Clock, MoreVertical } from 'lucide-react';
 
 const ActiveProjects = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [projects, setProjects] = useState([]);
-  const [filter, setFilter] = useState('all');
+  const [filteredProjects, setFilteredProjects] = useState([]);
+  const [currentTeam, setCurrentTeam] = useState('All Teams');
+
+  // Get team from URL query parameters
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    const teamFromUrl = urlParams.get('team');
+    
+    if (teamFromUrl) {
+      setCurrentTeam(teamFromUrl);
+    } else {
+      setCurrentTeam('All Teams');
+    }
+  }, [location.search]);
 
   useEffect(() => {
-    // Simulate API call to fetch projects
-    const fetchProjects = async () => {
-      // In a real app, you would fetch from your API
-      const mockData = [
-        {
-          id: 1,
-          name: 'Website Redesign',
-          description: 'Complete redesign of company website with modern UI/UX',
-          status: 'In Progress',
-          progress: 75,
-          startDate: '2025-01-15',
-          deadline: '2025-12-15',
-          teamSize: 5,
-          tasksCompleted: 38,
-          totalTasks: 50,
-          
-        },
-        {
-          id: 2,
-          name: 'Mobile App Development',
-          description: 'Development of a cross-platform mobile application',
-          status: 'In Progress',
-          progress: 45,
-          startDate: '2025-05-01',
-          deadline: '2025-09-28',
-          teamSize: 8,
-          tasksCompleted: 22,
-          totalTasks: 48,
-          
-        },
-        {
-          id: 3,
-          name: 'Data Migration',
-          description: 'Migration of legacy data to new database system',
-          status: 'Delayed',
-          progress: 30,
-          startDate: '2025-04-20',
-          deadline: '2025-07-30',
-          teamSize: 3,
-          tasksCompleted: 15,
-          totalTasks: 50,
-         
-        },
-        {
-          id: 4,
-          name: 'API Integration',
-          description: 'Integration of third-party services via API',
-          status: 'Completed',
-          progress: 100,
-          startDate: '2025-01-10',
-          deadline: '2025-08-10',
-          teamSize: 4,
-          tasksCompleted: 40,
-          totalTasks: 40,
-          
-        }
-      ];
-      setProjects(mockData);
-    };
-
-    fetchProjects();
+    // Mock data for projects with different statuses
+    const mockProjects = [
+      {
+        id: 1,
+        name: 'E-commerce Platform Redesign',
+        team: 'Team A',
+        description: 'Complete redesign of the main e-commerce platform with modern UI/UX',
+        progress: 75,
+        deadline: '2024-03-15',
+        status: 'completed',
+        members: 4,
+        tasksCompleted: 20,
+        totalTasks: 20,
+        priority: 'high'
+      },
+      {
+        id: 2,
+        name: 'Mobile App Development',
+        team: 'Team A',
+        description: 'Development of cross-platform mobile application for customer engagement',
+        progress: 45,
+        deadline: '2024-04-20',
+        status: 'in-progress',
+        members: 3,
+        tasksCompleted: 9,
+        totalTasks: 20,
+        priority: 'medium'
+      },
+      {
+        id: 3,
+        name: 'Data Analytics Dashboard',
+        team: 'Team B',
+        description: 'Real-time analytics dashboard for business intelligence',
+        progress: 90,
+        deadline: '2024-02-28',
+        status: 'delayed',
+        members: 3,
+        tasksCompleted: 18,
+        totalTasks: 20,
+        priority: 'high'
+      },
+      {
+        id: 4,
+        name: 'API Integration Project',
+        team: 'Team B',
+        description: 'Integration of third-party APIs for payment processing',
+        progress: 30,
+        deadline: '2024-05-10',
+        status: 'in-progress',
+        members: 2,
+        tasksCompleted: 6,
+        totalTasks: 20,
+        priority: 'medium'
+      },
+      {
+        id: 5,
+        name: 'Cloud Migration',
+        team: 'Team C',
+        description: 'Migration of on-premise infrastructure to cloud platform',
+        progress: 100,
+        deadline: '2024-03-30',
+        status: 'completed',
+        members: 3,
+        tasksCompleted: 20,
+        totalTasks: 20,
+        priority: 'high'
+      },
+      {
+        id: 6,
+        name: 'Security Enhancement',
+        team: 'Team C',
+        description: 'Implementation of enhanced security protocols and measures',
+        progress: 25,
+        deadline: '2024-06-15',
+        status: 'delayed',
+        members: 2,
+        tasksCompleted: 5,
+        totalTasks: 20,
+        priority: 'low'
+      }
+    ];
+    setProjects(mockProjects);
   }, []);
 
-  const getStatusColor = (status) => {
-    switch(status) {
-      case 'In Progress': return 'bg-blue-100 text-blue-800';
-      case 'Completed': return 'bg-green-100 text-green-800';
-      case 'Delayed': return 'bg-red-100 text-red-800';
-      case 'Planning': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+  // Filter projects based on current team
+  useEffect(() => {
+    if (currentTeam === 'All Teams') {
+      setFilteredProjects(projects);
+    } else {
+      const filtered = projects.filter(project => project.team === currentTeam);
+      setFilteredProjects(filtered);
+    }
+  }, [projects, currentTeam]);
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case 'completed':
+        return <CheckCircle size={16} className="text-green-500" />;
+      case 'in-progress':
+        return <Clock size={16} className="text-blue-500" />;
+      case 'delayed':
+        return <AlertCircle size={16} className="text-red-500" />;
+      default:
+        return <Clock size={16} className="text-gray-500" />;
     }
   };
 
-  const filteredProjects = filter === 'all' 
-    ? projects 
-    : projects.filter(project => project.status === filter);
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'completed':
+        return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
+      case 'in-progress':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
+      case 'delayed':
+        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
+    }
+  };
+
+  const getTeamBadgeColor = (team) => {
+    switch (team) {
+      case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
+      case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
+      case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
+      default: return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
+    }
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/*}
-        <div className="flex items-center mb-6">
-          <button 
-            onClick={() => navigate('/team-collaboration')}
-            className="flex items-center text-blue-600 hover:text-blue-800 mr-4"
-          >
-            <ArrowLeft size={20} className="mr-2" />
-          </button>
-          <h1 className="text-3xl font-bold text-gray-800">Active Projects</h1>
-        </div>
-        */}
-
-        {/* Filter buttons */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          <button 
-            className={`px-4 py-2 rounded-full ${filter === 'all' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 border'}`}
-            onClick={() => setFilter('all')}
-          >
-            All Projects
-          </button>
-          <button 
-            className={`px-4 py-2 rounded-full ${filter === 'In Progress' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 border'}`}
-            onClick={() => setFilter('In Progress')}
-          >
-            In Progress
-          </button>
-          <button 
-            className={`px-4 py-2 rounded-full ${filter === 'Completed' ? 'bg-green-600 text-white' : 'bg-white text-gray-700 border'}`}
-            onClick={() => setFilter('Completed')}
-          >
-            Completed
-          </button>
-          <button 
-            className={`px-4 py-2 rounded-full ${filter === 'Delayed' ? 'bg-red-600 text-white' : 'bg-white text-gray-700 border'}`}
-            onClick={() => setFilter('Delayed')}
-          >
-            Delayed
-          </button>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center">
+            <button 
+              onClick={handleBack}
+              className="mr-4 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400" />
+            </button>
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
+                Active Projects
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-1">
+                {currentTeam === 'All Teams' 
+                  ? 'All active projects across all teams' 
+                  : `Active projects for ${currentTeam}`
+                }
+              </p>
+            </div>
+          </div>
+          
+          {/* Team Badge */}
+          <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
+            <div className="flex items-center">
+              <Folder size={16} className="mr-2" />
+              {currentTeam}
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
+        {/* Projects Count */}
+        <div className="mb-6">
+          <p className="text-gray-600 dark:text-gray-400">
+            Showing {filteredProjects.length} active project{filteredProjects.length !== 1 ? 's' : ''}
+          </p>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredProjects.map(project => (
-            <div key={project.id} className="bg-white rounded-xl shadow-md p-6">
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <div>
-                  <h2 className="text-xl font-semibold text-gray-800">{project.name}</h2>
-                  <p className="text-gray-600">{project.description}</p>
+            <div 
+              key={project.id} 
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-shadow"
+            >
+              <div className="p-6">
+                {/* Project Header */}
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-1">
+                      {project.name}
+                    </h3>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
+                        {getStatusIcon(project.status)}
+                        <span className="ml-1 capitalize">{project.status.replace('-', ' ')}</span>
+                      </span>
+                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(project.team)}`}>
+                        {project.team}
+                      </span>
+                    </div>
+                  </div>
+                  <button className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <MoreVertical size={16} className="text-gray-500 dark:text-gray-400" />
+                  </button>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}>
-                  {project.status}
-                </span>
-              </div>
-              
-              {/* Progress bar */}
-              <div className="mb-4">
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-600">Progress</span>
-                  <span className="text-sm font-medium text-gray-800">{project.progress}%</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2.5">
-                  <div 
-                    className={`h-2.5 rounded-full ${
-                      project.progress > 70 ? 'bg-green-500' : 
-                      project.progress > 40 ? 'bg-yellow-500' : 'bg-red-500'
-                    }`}
-                    style={{ width: `${project.progress}%` }}
-                  ></div>
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-                <div className="flex items-center">
-                  <Calendar size={18} className="text-gray-500 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-600">Start Date</p>
-                    <p className="text-sm font-medium">{project.startDate}</p>
+
+                {/* Project Description */}
+                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                  {project.description}
+                </p>
+
+                {/* Progress Bar */}
+                <div className="mb-4">
+                  <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                    <span>Progress</span>
+                    <span>{project.progress}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div 
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        project.status === 'completed' 
+                          ? 'bg-green-500' 
+                          : project.status === 'delayed'
+                          ? 'bg-red-500'
+                          : 'bg-blue-500'
+                      }`}
+                      style={{ width: `${project.progress}%` }}
+                    ></div>
                   </div>
                 </div>
-                
-                <div className="flex items-center">
-                  <Target size={18} className="text-gray-500 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-600">Deadline</p>
-                    <p className="text-sm font-medium">{project.deadline}</p>
+
+                {/* Project Stats */}
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                    <Users size={14} className="mr-2" />
+                    <span>{project.members} members</span>
+                  </div>
+                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
+                    <Target size={14} className="mr-2" />
+                    <span>{project.tasksCompleted}/{project.totalTasks} tasks</span>
                   </div>
                 </div>
-                
-                <div className="flex items-center">
-                  <Users size={18} className="text-gray-500 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-600">Team Size</p>
-                    <p className="text-sm font-medium">{project.teamSize} members</p>
-                  </div>
+
+                {/* Deadline */}
+                <div className="flex items-center pt-4 border-t border-gray-200 dark:border-gray-700">
+                  <Calendar size={14} className="text-gray-500 dark:text-gray-400 mr-2" />
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    Due {formatDate(project.deadline)}
+                  </span>
                 </div>
-                
-                <div className="flex items-center">
-                  <BarChart3 size={18} className="text-gray-500 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-600">Tasks</p>
-                    <p className="text-sm font-medium">{project.tasksCompleted}/{project.totalTasks} completed</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex justify-between items-center pt-4 border-t border-gray-100">
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                  View Details
-                </button>
               </div>
             </div>
           ))}
         </div>
+
+        {/* Empty State */}
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-12">
+            <Folder size={64} className="mx-auto text-gray-400 dark:text-gray-600 mb-4" />
+            <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">
+              No active projects found
+            </h3>
+            <p className="text-gray-500 dark:text-gray-500">
+              {currentTeam === 'All Teams' 
+                ? 'There are no active projects available.' 
+                : `No active projects found for ${currentTeam}.`
+              }
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

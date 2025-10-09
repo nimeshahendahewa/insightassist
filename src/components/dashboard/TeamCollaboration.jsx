@@ -11,12 +11,15 @@ const TeamCollaboration = () => {
   const [deadlinesCount, setDeadlinesCount] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
   const [teamFilter, setTeamFilter] = useState('All Team');
-  const [projectFilter, setProjectFilter] = useState('All Projects');
   
   // Mock data for different teams
   const [teamData, setTeamData] = useState({
     'All Team': { 
-      
+      teamCount: 9,
+      projectsCount: 12,
+      activitiesCount: 24,
+      meetingsCount: 8,
+      deadlinesCount: 5
     },
     'Team A': { 
       teamCount: 4,
@@ -42,9 +45,8 @@ const TeamCollaboration = () => {
   });
 
   useEffect(() => {
-    // Set initial data for All Team
-    updateTeamData('All Team');
-  }, []);
+    updateTeamData(teamFilter);
+  }, [teamFilter]);
 
   const updateTeamData = (team) => {
     const data = teamData[team];
@@ -72,7 +74,7 @@ const TeamCollaboration = () => {
       {
         id: 2,
         title: 'Active Projects',
-        description: `Track progress of ${currentTeam === 'All Team' ? 'all' : currentTeam} ongoing projects`,
+        description: `Track progress of ${currentTeam === 'All Team' ? 'all' : currentTeam} projects`,
         count: projectsCount,
         icon: <Folder size={32} className="text-green-600 dark:text-green-400" />,
         path: `${basePath}/active-projects`,
@@ -81,7 +83,7 @@ const TeamCollaboration = () => {
       {
         id: 3,
         title: 'Recent Team Activities',
-        description: `See latest activities from ${currentTeam === 'All Team' ? 'your teams' : currentTeam}`,
+        description: `See latest activities in ${currentTeam === 'All Team' ? 'teams' : currentTeam}`,
         count: activitiesCount,
         icon: <Activity size={32} className="text-purple-600 dark:text-purple-400" />,
         path: `${basePath}/team-activities`,
@@ -99,7 +101,7 @@ const TeamCollaboration = () => {
       {
         id: 5,
         title: 'Collaboration Schedule',
-        description: `Plan your ${currentTeam === 'All Team' ? 'team' : currentTeam} collaboration time`,
+        description: `Plan ${currentTeam === 'All Team' ? 'team' : currentTeam} collaboration time`,
         count: '-',
         icon: <MessageCircle size={32} className="text-indigo-600 dark:text-indigo-400" />,
         path: `${basePath}/collaboration-schedule`,
@@ -118,7 +120,7 @@ const TeamCollaboration = () => {
   };
 
   const handleCardClick = (path, cardId) => {
-    if (cardId === 1) { // Team Members card
+    if (cardId === 1 || cardId === 2) { // Team Members or Active Projects cards
       // Pass team filter as query parameter
       const teamParam = teamFilter === 'All Team' ? '' : `?team=${encodeURIComponent(teamFilter)}`;
       navigate(`${path}${teamParam}`);
@@ -129,22 +131,7 @@ const TeamCollaboration = () => {
 
   const handleTeamFilterChange = (team) => {
     setTeamFilter(team);
-    updateTeamData(team);
-  };
-
-  const handleProjectFilterChange = (project) => {
-    setProjectFilter(project);
-  };
-
-  const applyFilters = () => {
-    console.log(`Applying filters - Team: ${teamFilter}, Project: ${projectFilter}`);
     setShowFilters(false);
-  };
-
-  const clearFilters = () => {
-    setTeamFilter('All Team');
-    setProjectFilter('All Projects');
-    updateTeamData('All Team');
   };
 
   const getPageTitle = () => {
@@ -156,9 +143,9 @@ const TeamCollaboration = () => {
 
   const getPageDescription = () => {
     if (teamFilter === 'All Team') {
-      return 'Manage your team, projects, and activities in one place';
+      return 'Manage your All teams';
     }
-    return `Manage ${teamFilter} projects and activities`;
+    return `Manage ${teamFilter} `;
   };
 
   return (
@@ -176,7 +163,7 @@ const TeamCollaboration = () => {
         <div className="fixed inset-0 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 w-full max-w-md mx-4">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-gray-800 dark:text-white">Filters</h2>
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-white">Filter Teams</h2>
               <button 
                 onClick={() => setShowFilters(false)}
                 className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
@@ -187,7 +174,7 @@ const TeamCollaboration = () => {
             
             {/* Team Filter */}
             <div className="mb-6">
-              <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Team</h3>
+              <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Select Team</h3>
               <div className="space-y-2">
                 {['All Team', 'Team A', 'Team B', 'Team C'].map(team => (
                   <div key={team} className="flex items-center py-2">
@@ -205,21 +192,6 @@ const TeamCollaboration = () => {
                   </div>
                 ))}
               </div>
-            </div>
-            
-            <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700">
-              <button 
-                onClick={clearFilters}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
-              >
-                Clear All
-              </button>
-              <button 
-                onClick={applyFilters}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-              >
-                Apply Filters
-              </button>
             </div>
           </div>
         </div>
@@ -247,7 +219,7 @@ const TeamCollaboration = () => {
               className="flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300"
             >
               <Filter size={18} className="mr-2" />
-              Filters
+              Filter Teams
             </button>
           </div>
         </div>
@@ -267,7 +239,7 @@ const TeamCollaboration = () => {
               <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
               {/*{card.count !== '-' && (
                 <div className="mt-auto">
-                  <span className="text-sm font-bold text-gray-800 dark:text-white">{card.count}</span>
+                  <span className="text-2xl font-bold text-gray-800 dark:text-white">{card.count}</span>
                 </div>
               )}*/}
             </div>
