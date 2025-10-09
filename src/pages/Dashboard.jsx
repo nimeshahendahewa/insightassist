@@ -11,8 +11,6 @@ import Calendar from '../components/dashboard/Calender'
 import TeamMembers from '../components/TeamCollaboration/TeamMembers'
 import ActiveProjects from '../components/TeamCollaboration/ActiveProjects'
 
-
-
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
@@ -31,8 +29,19 @@ const Dashboard = () => {
             <Route path="calendar" element={<Calendar />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />
+            
+            {/* Team Collaboration Routes */}
             <Route path="team-members" element={<TeamMembers />} />
             <Route path="active-projects" element={<ActiveProjects />} />
+            
+            {/* Team-specific routes */}
+            <Route path="teams/:teamId/team-members" element={<TeamMembers />} />
+            <Route path="teams/:teamId/active-projects" element={<ActiveProjects />} />
+            <Route path="teams/:teamId/team-activities" element={<div>Team Activities</div>} />
+            <Route path="teams/:teamId/upcoming-meetings" element={<div>Upcoming Meetings</div>} />
+            <Route path="teams/:teamId/collaboration-schedule" element={<div>Collaboration Schedule</div>} />
+            <Route path="teams/:teamId/deadlines" element={<div>Deadlines</div>} />
+            
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
           </Routes>
         </main>
@@ -40,4 +49,5 @@ const Dashboard = () => {
     </div>
   )
 }
+
 export default Dashboard
