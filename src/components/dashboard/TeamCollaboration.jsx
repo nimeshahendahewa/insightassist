@@ -142,27 +142,7 @@ const TeamCollaboration = () => {
               </div>
             </div>
             
-            {/* Project Filter */}
-            <div className="mb-6">
-              <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Project</h3>
-              <div className="space-y-2">
-                {['All Projects', 'In progress', 'Completed', 'Delayed'].map(project => (
-                  <div key={project} className="flex items-center py-2">
-                    <input
-                      type="radio"
-                      id={`project-${project}`}
-                      name="project-filter"
-                      checked={projectFilter === project}
-                      onChange={() => handleProjectFilterChange(project)}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 dark:focus:ring-blue-600 dark:bg-gray-700"
-                    />
-                    <label htmlFor={`project-${project}`} className="ml-3 text-gray-700 dark:text-gray-300">
-                      {project}
-                    </label>
-                  </div>
-                ))}
-              </div>
-            </div>
+          
             
             <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700">
               <button 
