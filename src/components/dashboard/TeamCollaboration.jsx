@@ -120,13 +120,9 @@ const TeamCollaboration = () => {
   };
 
   const handleCardClick = (path, cardId) => {
-    if (cardId === 1 || cardId === 2) { // Team Members or Active Projects cards
-      // Pass team filter as query parameter
-      const teamParam = teamFilter === 'All Team' ? '' : `?team=${encodeURIComponent(teamFilter)}`;
-      navigate(`${path}${teamParam}`);
-    } else {
-      navigate(path);
-    }
+    // Pass team filter as query parameter for all cards
+    const teamParam = teamFilter === 'All Team' ? '' : `?team=${encodeURIComponent(teamFilter)}`;
+    navigate(`${path}${teamParam}`);
   };
 
   const handleTeamFilterChange = (team) => {
@@ -143,7 +139,7 @@ const TeamCollaboration = () => {
 
   const getPageDescription = () => {
     if (teamFilter === 'All Team') {
-      return 'Manage your All teams';
+      return 'Manage All teams';
     }
     return `Manage ${teamFilter} `;
   };
@@ -237,11 +233,6 @@ const TeamCollaboration = () => {
               </div>
               <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
               <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
-              {/*{card.count !== '-' && (
-                <div className="mt-auto">
-                  <span className="text-2xl font-bold text-gray-800 dark:text-white">{card.count}</span>
-                </div>
-              )}*/}
             </div>
           ))}
         </div>

@@ -15,8 +15,6 @@ const Signup = () => {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [department, setDepartment] = useState('')
-  const [role, setRole] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [validationErrors, setValidationErrors] = useState({})
@@ -50,7 +48,7 @@ const Signup = () => {
     e.preventDefault()
     if (!validateForm()) return
     setIsLoading(true)
-    const success = await signup(password, name, email, department, role)
+    const success = await signup(password, name, email)
     setIsLoading(false)
     if (success) {
       navigate('/login')
@@ -144,53 +142,7 @@ const Signup = () => {
                 </p>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label
-                  htmlFor="department"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Department
-                </label>
-                <select
-                  id="department"
-                  name="department"
-                  value={department}
-                  onChange={(e) => setDepartment(e.target.value)}
-                  className="appearance-none block w-full px-3 py-2.5 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
-                >
-                  <option value="">Select Department</option>
-                  <option value="engineering">Engineering</option>
-                  <option value="marketing">Marketing</option>
-                  <option value="hr">Human Resources</option>
-                  <option value="finance">Finance</option>
-                   <option value="finance">administration</option>
-                </select>
-              </div>
-              <div>
-                <label
-                  htmlFor="role"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Role
-                </label>
-                <select
-                  id="role"
-                  name="role"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="appearance-none block w-full px-3 py-2.5 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
-                >
-                  <option value="">Select Role</option>
-                  <option value="manager">Manager</option>
-                  <option value="analyst">Analyst</option>
-                  <option value="developer">Developer</option>
-                  <option value="designer">Designer</option>
-                  <option value="admin">Admin</option>
-                </select>
-              </div>
-            </div>
-
+            
             <div>
               <label
                 htmlFor="password"

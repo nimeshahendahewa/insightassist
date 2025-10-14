@@ -48,7 +48,7 @@ export const AuthProvider = ({ children }) => {
   }
 
   
-   const signup = async (password, name, email, department, role) => {
+   const signup = async (password, name, email) => {
     setError(null)
     
     try {
@@ -60,9 +60,7 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ 
           password, 
           name, 
-          email, 
-          department, 
-          role: role || 'User' 
+          email
         }),
       })
       
