@@ -34,7 +34,6 @@ const Dashboard = () => {
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />
             
-            {/* Team Collaboration Routes */}
             <Route path="team-members" element={<TeamMembers />} />
             <Route path="active-projects" element={<ActiveProjects />} />
             <Route path="team-activities" element={<TeamActivities />} />

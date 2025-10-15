@@ -9,7 +9,7 @@ const TeamActivities = () => {
   const [filteredActivities, setFilteredActivities] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
 
-  // Get team from URL query parameters
+  
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
