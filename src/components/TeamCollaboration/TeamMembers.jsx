@@ -1,6 +1,8 @@
+// src/components/TeamCollaboration/TeamMembers.jsx
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Mail, Phone, MapPin, Users } from 'lucide-react';
+import { teamCollaborationAPI } from '../../services/api';
 
 const TeamMembers = () => {
   const navigate = useNavigate();
@@ -8,8 +10,8 @@ const TeamMembers = () => {
   const [teamMembers, setTeamMembers] = useState([]);
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
+  const [loading, setLoading] = useState(true);
 
-  // Get team from URL query parameters
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
@@ -22,118 +24,26 @@ const TeamMembers = () => {
   }, [location.search]);
 
   useEffect(() => {
-    // Simulate API call to fetch team members
-    const fetchTeamMembers = async () => {
-      const mockData = [
-        {
-          id: 1,
-          name: 'WS Perera',
-          role: 'Frontend Developer',
-          team: 'Team A',
-          email: 'wsp@gmail.com',
-          phone: '0758447777',
-          location: 'Colombo 07',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 2,
-          name: 'Michael Chen',
-          role: 'UX Designer',
-          team: 'Team A',
-          email: 'mc@gmail.com',
-          phone: '0787545555',
-          location: 'Colombo',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 3,
-          name: 'Emma Wilson',
-          role: 'Backend Developer',
-          team: 'Team A',
-          email: 'ew@gmail.com',
-          phone: '0774583333',
-          location: 'Colombo 01',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 4,
-          name: 'S.S Bandara',
-          role: 'Backend Developer',
-          team: 'Team B',
-          email: 'ss@gmail.com',
-          phone: '0774230102',
-          location: 'Kandy',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 5,
-          name: 'Y.S.Gamage',
-          role: 'UI Designer',
-          team: 'Team B',
-          email: 'ys@gmail.com',
-          phone: '0774230102',
-          location: 'Galle',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 6,
-          name: 'Narada Bandara',
-          role: 'UI Designer',
-          team: 'Team C',
-          email: 'nb@gmail.com',
-          phone: '0754238882',
-          location: 'Colombo',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 7,
-          name: 'Y.A.G. Bandara',
-          role: 'Backend Developer',
-          team: 'Team B',
-          email: 'yag@gmail.com',
-          phone: '0774230102',
-          location: 'Galle',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 8,
-          name: 'K.K.G.Sumathipala',
-          role: 'Business Analyst',
-          team: 'Team A',
-          email: 'kkg@gmail.com',
-          phone: '0714530102',
-          location: 'Matale',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        },
-        {
-          id: 9,
-          name: 'S.M. Asma',
-          role: 'QA Engineer',
-          team: 'Team A',
-          email: 'sm@gmail.com',
-          phone: '0775550102',
-          location: 'Ampara',
-          photo: 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'
-        }
-      ];
-      setTeamMembers(mockData);
-    };
-
     fetchTeamMembers();
-  }, []);
+  }, [currentTeam]);
 
-  // Filter members based on current team
-  useEffect(() => {
-    if (currentTeam === 'All Teams') {
-      setFilteredMembers(teamMembers);
-    } else {
-      const filtered = teamMembers.filter(member => member.team === currentTeam);
-      setFilteredMembers(filtered);
+  const fetchTeamMembers = async () => {
+    try {
+      setLoading(true);
+      const response = await teamCollaborationAPI.getTeamMembers(currentTeam);
+      setTeamMembers(response.data);
+      setFilteredMembers(response.data);
+    } catch (error) {
+      console.error('Error fetching team members:', error);
+      setTeamMembers([]);
+      setFilteredMembers([]);
+    } finally {
+      setLoading(false);
     }
-  }, [teamMembers, currentTeam]);
+  };
 
   const handleBack = () => {
-    navigate(-1); // Go back to previous page
+    navigate(-1);
   };
 
   const getTeamBadgeColor = (team) => {
@@ -179,54 +89,67 @@ const TeamMembers = () => {
           </div>
         </div>
 
+        {/* Loading State */}
+        {loading && (
+          <div className="flex justify-center items-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          </div>
+        )}
+
         {/* Members Count */}
-        <div className="mb-6">
-          <p className="text-gray-600 dark:text-gray-400">
-            Showing {filteredMembers.length} member{filteredMembers.length !== 1 ? 's' : ''}
-          </p>
-        </div>
+        {!loading && (
+          <div className="mb-6">
+            <p className="text-gray-600 dark:text-gray-400">
+              Showing {filteredMembers.length} member{filteredMembers.length !== 1 ? 's' : ''}
+            </p>
+          </div>
+        )}
 
         {/* Team Members Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredMembers.map(member => (
-            <div key={member.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
-              <div className="flex items-center mb-4">
-                <img
-                  src={member.photo}
-                  alt={member.name}
-                  className="w-16 h-16 rounded-full object-cover mr-4"
-                />
-                <div>
-                  <h2 className="text-xl font-semibold text-gray-800 dark:text-white">{member.name}</h2>
-                  <p className="text-gray-600 dark:text-gray-300">{member.role}</p>
-                  <span className={`inline-block mt-1 px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(member.team)}`}>
-                    {member.team}
-                  </span>
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                <div className="flex items-center text-gray-600 dark:text-gray-300">
-                  <Mail size={16} className="mr-2" />
-                  <span className="text-sm truncate">{member.email}</span>
+        {!loading && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredMembers.map(member => (
+              <div key={member.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div className="flex items-center mb-4">
+                  <img
+                    src={member.photoUrl || 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'}
+                    alt={member.name}
+                    className="w-16 h-16 rounded-full object-cover mr-4"
+                  />
+                  <div>
+                    <h2 className="text-xl font-semibold text-gray-800 dark:text-white">{member.name}</h2>
+                    <p className="text-gray-600 dark:text-gray-300">{member.role}</p>
+                    {member.team && (
+                      <span className={`inline-block mt-1 px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(member.team.name)}`}>
+                        {member.team.name}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 
-                <div className="flex items-center text-gray-600 dark:text-gray-300">
-                  <Phone size={16} className="mr-2" />
-                  <span className="text-sm">{member.phone}</span>
-                </div>
-                
-                <div className="flex items-center text-gray-600 dark:text-gray-300">
-                  <MapPin size={16} className="mr-2" />
-                  <span className="text-sm">{member.location}</span>
+                <div className="space-y-3">
+                  <div className="flex items-center text-gray-600 dark:text-gray-300">
+                    <Mail size={16} className="mr-2" />
+                    <span className="text-sm truncate">{member.email}</span>
+                  </div>
+                  
+                  <div className="flex items-center text-gray-600 dark:text-gray-300">
+                    <Phone size={16} className="mr-2" />
+                    <span className="text-sm">{member.phone}</span>
+                  </div>
+                  
+                  <div className="flex items-center text-gray-600 dark:text-gray-300">
+                    <MapPin size={16} className="mr-2" />
+                    <span className="text-sm">{member.location}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Empty State */}
-        {filteredMembers.length === 0 && (
+        {!loading && filteredMembers.length === 0 && (
           <div className="text-center py-12">
             <Users size={64} className="mx-auto text-gray-400 dark:text-gray-600 mb-4" />
             <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">

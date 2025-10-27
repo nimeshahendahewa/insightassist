@@ -1,6 +1,8 @@
+// src/components/TeamCollaboration/TeamCollaboration.jsx
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Users, Folder, Activity, Calendar, Target, MessageCircle, Filter, X } from 'lucide-react';
+import { teamCollaborationAPI } from '../../services/api';
 
 const TeamCollaboration = () => {
   const navigate = useNavigate();
@@ -10,62 +12,111 @@ const TeamCollaboration = () => {
   const [meetingsCount, setMeetingsCount] = useState(0);
   const [deadlinesCount, setDeadlinesCount] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
-  const [teamFilter, setTeamFilter] = useState('All Team');
-  
-  // Mock data for different teams
-  const [teamData, setTeamData] = useState({
-    'All Team': { 
-      teamCount: 9,
-      projectsCount: 12,
-      activitiesCount: 24,
-      meetingsCount: 8,
-      deadlinesCount: 5
-    },
-    'Team A': { 
-      teamCount: 4,
-      projectsCount: 5,
-      activitiesCount: 12,
-      meetingsCount: 3,
-      deadlinesCount: 2
-    },
-    'Team B': { 
-      teamCount: 3,
-      projectsCount: 4,
-      activitiesCount: 8,
-      meetingsCount: 3,
-      deadlinesCount: 2
-    },
-    'Team C': { 
-      teamCount: 2,
-      projectsCount: 3,
-      activitiesCount: 4,
-      meetingsCount: 2,
-      deadlinesCount: 1
-    }
-  });
+  const [teamFilter, setTeamFilter] = useState('All Teams');
+  const [teams, setTeams] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    updateTeamData(teamFilter);
-  }, [teamFilter]);
+    fetchTeams();
+    fetchDashboardStats('All Teams');
+  }, []);
 
-  const updateTeamData = (team) => {
-    const data = teamData[team];
-    setTeamCount(data.teamCount || 0);
-    setProjectsCount(data.projectsCount || 0);
-    setActivitiesCount(data.activitiesCount || 0);
-    setMeetingsCount(data.meetingsCount || 0);
-    setDeadlinesCount(data.deadlinesCount || 0);
+  const fetchTeams = async () => {
+    try {
+      const response = await teamCollaborationAPI.getTeams();
+      
+      // Debug: Log the response to see the actual structure
+      console.log('Teams API Response:', response);
+      console.log('Response data:', response.data);
+      
+      // Handle different response structures
+      let teamsData = [];
+      
+      if (Array.isArray(response.data)) {
+        // If response.data is directly an array
+        teamsData = response.data;
+      } else if (response.data && Array.isArray(response.data.teams)) {
+        // If response.data has a teams property that is an array
+        teamsData = response.data.teams;
+      } else if (response.data && Array.isArray(response.data.data)) {
+        // If response.data has a data property that is an array
+        teamsData = response.data.data;
+      } else if (response.data && typeof response.data === 'object') {
+        // If response.data is an object, convert it to array
+        teamsData = Object.values(response.data);
+      } else {
+        // Fallback to default teams if no data found
+        teamsData = [];
+      }
+      
+      // Extract team names from the data
+      const teamNames = teamsData.map(team => 
+        typeof team === 'string' ? team : (team.name || 'Unknown Team')
+      );
+      
+      setTeams(['All Teams', ...teamNames]);
+    } catch (error) {
+      console.error('Error fetching teams:', error);
+      // Fallback to default teams
+      setTeams(['All Teams', 'Team A', 'Team B', 'Team C']);
+    }
   };
 
-  // Card data - now with team-specific paths
+  const fetchDashboardStats = async (team) => {
+    try {
+      setLoading(true);
+      const response = await teamCollaborationAPI.getDashboardStats(team);
+      
+      // Debug: Log the stats response
+      console.log('Dashboard Stats Response:', response);
+      
+      let stats = {};
+      
+      if (response.data && typeof response.data === 'object') {
+        stats = response.data;
+      } else {
+        // Fallback if response structure is unexpected
+        stats = {
+          teamCount: 0,
+          projectsCount: 0,
+          activitiesCount: 0,
+          meetingsCount: 0,
+          deadlinesCount: 0
+        };
+      }
+      
+      setTeamCount(stats.teamCount || 0);
+      setProjectsCount(stats.projectsCount || 0);
+      setActivitiesCount(stats.activitiesCount || 0);
+      setMeetingsCount(stats.meetingsCount || 0);
+      setDeadlinesCount(stats.deadlinesCount || 0);
+    } catch (error) {
+      console.error('Error fetching dashboard stats:', error);
+      // Fallback to default values
+      setTeamCount(0);
+      setProjectsCount(0);
+      setActivitiesCount(0);
+      setMeetingsCount(0);
+      setDeadlinesCount(0);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Rest of the component remains the same...
+  const updateTeamData = async (team) => {
+    setTeamFilter(team);
+    await fetchDashboardStats(team);
+  };
+
   const getCards = (currentTeam) => {
-    const basePath = currentTeam === 'All Team' ? '/dashboard' : `/dashboard/teams/${currentTeam.toLowerCase().replace(' ', '-')}`;
+    const basePath = currentTeam === 'All Teams' ? '/dashboard' : `/dashboard/teams/${currentTeam.toLowerCase().replace(' ', '-')}`;
     
     return [
       {
         id: 1,
         title: 'Team Members',
-        description: `View and manage ${currentTeam === 'All Team' ? 'all' : currentTeam} team members`,
+        description: `View and manage ${currentTeam === 'All Teams' ? 'all' : currentTeam} team members`,
         count: teamCount,
         icon: <Users size={32} className="text-blue-600 dark:text-blue-400" />,
         path: `${basePath}/team-members`,
@@ -74,7 +125,7 @@ const TeamCollaboration = () => {
       {
         id: 2,
         title: 'Active Projects',
-        description: `Track progress of ${currentTeam === 'All Team' ? 'all' : currentTeam} projects`,
+        description: `Track progress of ${currentTeam === 'All Teams' ? 'all' : currentTeam} projects`,
         count: projectsCount,
         icon: <Folder size={32} className="text-green-600 dark:text-green-400" />,
         path: `${basePath}/active-projects`,
@@ -83,7 +134,7 @@ const TeamCollaboration = () => {
       {
         id: 3,
         title: 'Recent Team Activities',
-        description: `See latest activities in ${currentTeam === 'All Team' ? 'teams' : currentTeam}`,
+        description: `See latest activities in ${currentTeam === 'All Teams' ? 'teams' : currentTeam}`,
         count: activitiesCount,
         icon: <Activity size={32} className="text-purple-600 dark:text-purple-400" />,
         path: `${basePath}/team-activities`,
@@ -92,7 +143,7 @@ const TeamCollaboration = () => {
       {
         id: 4,
         title: 'Upcoming Meetings',
-        description: `Schedule and view ${currentTeam === 'All Team' ? 'all' : currentTeam} upcoming meetings`,
+        description: `Schedule and view ${currentTeam === 'All Teams' ? 'all' : currentTeam} upcoming meetings`,
         count: meetingsCount,
         icon: <Calendar size={32} className="text-orange-600 dark:text-orange-400" />,
         path: `${basePath}/upcoming-meetings`,
@@ -101,7 +152,7 @@ const TeamCollaboration = () => {
       {
         id: 5,
         title: 'Collaboration Schedule',
-        description: `Plan ${currentTeam === 'All Team' ? 'team' : currentTeam} collaboration time`,
+        description: `Plan ${currentTeam === 'All Teams' ? 'team' : currentTeam} collaboration time`,
         count: '-',
         icon: <MessageCircle size={32} className="text-indigo-600 dark:text-indigo-400" />,
         path: `${basePath}/collaboration-schedule`,
@@ -110,7 +161,7 @@ const TeamCollaboration = () => {
       {
         id: 6,
         title: 'Deadlines',
-        description: `Track ${currentTeam === 'All Team' ? 'important' : currentTeam} project deadlines`,
+        description: `Track ${currentTeam === 'All Teams' ? 'important' : currentTeam} project deadlines`,
         count: deadlinesCount,
         icon: <Target size={32} className="text-red-600 dark:text-red-400" />,
         path: `${basePath}/deadlines`,
@@ -120,25 +171,24 @@ const TeamCollaboration = () => {
   };
 
   const handleCardClick = (path, cardId) => {
-    // Pass team filter as query parameter for all cards
-    const teamParam = teamFilter === 'All Team' ? '' : `?team=${encodeURIComponent(teamFilter)}`;
+    const teamParam = teamFilter === 'All Teams' ? '' : `?team=${encodeURIComponent(teamFilter)}`;
     navigate(`${path}${teamParam}`);
   };
 
-  const handleTeamFilterChange = (team) => {
-    setTeamFilter(team);
+  const handleTeamFilterChange = async (team) => {
+    await updateTeamData(team);
     setShowFilters(false);
   };
 
   const getPageTitle = () => {
-    if (teamFilter === 'All Team') {
+    if (teamFilter === 'All Teams') {
       return 'Team Collaboration';
     }
     return `${teamFilter} Collaboration`;
   };
 
   const getPageDescription = () => {
-    if (teamFilter === 'All Team') {
+    if (teamFilter === 'All Teams') {
       return 'Manage All teams';
     }
     return `Manage ${teamFilter} `;
@@ -171,8 +221,8 @@ const TeamCollaboration = () => {
             {/* Team Filter */}
             <div className="mb-6">
               <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Select Team</h3>
-              <div className="space-y-2">
-                {['All Team', 'Team A', 'Team B', 'Team C'].map(team => (
+              <div className="space-y-2 max-h-60 overflow-y-auto">
+                {teams.map(team => (
                   <div key={team} className="flex items-center py-2">
                     <input
                       type="radio"
@@ -220,22 +270,34 @@ const TeamCollaboration = () => {
           </div>
         </div>
 
+        {/* Loading State */}
+        {loading && (
+          <div className="flex justify-center items-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          </div>
+        )}
+
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {getCards(teamFilter).map(card => (
-            <div 
-              key={card.id}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col items-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-              onClick={() => handleCardClick(card.path, card.id)}
-            >
-              <div className={`rounded-full p-3 mb-4 ${card.color}`}>
-                {card.icon}
+        {!loading && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {getCards(teamFilter).map(card => (
+              <div 
+                key={card.id}
+                className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 flex flex-col items-center cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                onClick={() => handleCardClick(card.path, card.id)}
+              >
+                <div className={`rounded-full p-3 mb-4 ${card.color}`}>
+                  {card.icon}
+                </div>
+                <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
+                <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
+                <div className="text-2xl font-bold text-gray-800 dark:text-white">
+                  {card.count}
+                </div>
               </div>
-              <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
-              <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
