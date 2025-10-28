@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Clock, Users, Plus, MoreVertical } from 'lucide-react';
+import teamCollaborationService from '../../services/teamCollaborationService';
 
 const CollaborationSchedule = () => {
   const navigate = useNavigate();
@@ -8,8 +9,8 @@ const CollaborationSchedule = () => {
   const [schedules, setSchedules] = useState([]);
   const [filteredSchedules, setFilteredSchedules] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
+  const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
@@ -22,76 +23,7 @@ const CollaborationSchedule = () => {
   }, [location.search]);
 
   useEffect(() => {
-    // Mock data for collaboration schedules
-    const mockSchedules = [
-      {
-        id: 1,
-        title: 'Weekly Team Sync',
-        team: 'Team A',
-        day: 'Monday',
-        time: '09:30 - 10:30',
-        frequency: 'weekly',
-        participants: ['WS Perera', 'Michael Chen', 'Emma Wilson'],
-        purpose: 'Weekly team synchronization and priority alignment',
-        status: 'active'
-      },
-      {
-        id: 2,
-        title: 'Design Review Session',
-        team: 'Team A',
-        day: 'Wednesday',
-        time: '14:00 - 15:30',
-        frequency: 'weekly',
-        participants: ['Michael Chen', 'Emma Wilson'],
-        purpose: 'Review and discuss design implementations',
-        status: 'active'
-      },
-      {
-        id: 3,
-        title: 'Code Collaboration',
-        team: 'Team B',
-        day: 'Tuesday',
-        time: '13:00 - 16:00',
-        frequency: 'weekly',
-        participants: ['S.S Bandara', 'Y.A.G. Bandara'],
-        purpose: 'Pair programming and code review sessions',
-        status: 'active'
-      },
-      {
-        id: 4,
-        title: 'Sprint Retrospective',
-        team: 'Team B',
-        day: 'Friday',
-        time: '15:00 - 16:30',
-        frequency: 'bi-weekly',
-        participants: ['S.S Bandara', 'Y.S.Gamage', 'Y.A.G. Bandara'],
-        purpose: 'Sprint retrospective and improvement planning',
-        status: 'active'
-      },
-      {
-        id: 5,
-        title: 'UI/UX Workshop',
-        team: 'Team C',
-        day: 'Thursday',
-        time: '10:00 - 12:00',
-        frequency: 'monthly',
-        participants: ['Narada Bandara'],
-        purpose: 'UI/UX design workshop and best practices sharing',
-        status: 'active'
-      },
-      {
-        id: 6,
-        title: 'Knowledge Sharing',
-        team: 'Team A',
-        day: 'Friday',
-        time: '11:00 - 12:00',
-        frequency: 'monthly',
-        participants: ['All Team Members'],
-        purpose: 'Knowledge sharing session on new technologies',
-        status: 'inactive'
-      }
-    ];
-    setSchedules(mockSchedules);
+    fetchCollaborationSchedules();
   }, []);
 
   // Filter schedules based on current team
@@ -99,17 +31,29 @@ const CollaborationSchedule = () => {
     if (currentTeam === 'All Teams') {
       setFilteredSchedules(schedules);
     } else {
-      const filtered = schedules.filter(schedule => schedule.team === currentTeam);
+      const filtered = schedules.filter(schedule => schedule.team.name === currentTeam);
       setFilteredSchedules(filtered);
     }
   }, [schedules, currentTeam]);
+
+  const fetchCollaborationSchedules = async () => {
+    try {
+      setLoading(true);
+      const schedulesData = await teamCollaborationService.getCollaborationSchedules();
+      setSchedules(schedulesData);
+    } catch (error) {
+      console.error('Error fetching collaboration schedules:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const getTeamBadgeColor = (team) => {
-    switch (team) {
+  const getTeamBadgeColor = (teamName) => {
+    switch (teamName) {
       case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
       case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
@@ -119,18 +63,38 @@ const CollaborationSchedule = () => {
 
   const getFrequencyColor = (frequency) => {
     switch (frequency) {
-      case 'weekly': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
-      case 'bi-weekly': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
-      case 'monthly': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
+      case 'WEEKLY': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
+      case 'BI_WEEKLY': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
+      case 'MONTHLY': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
       default: return 'bg-gray-50 text-gray-700 dark:bg-gray-700 dark:text-gray-300';
     }
   };
 
   const getStatusColor = (status) => {
-    return status === 'active' 
+    return status === 'ACTIVE' 
       ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
       : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
   };
+
+  const getFrequencyLabel = (frequency) => {
+    const labels = {
+      'WEEKLY': 'weekly',
+      'BI_WEEKLY': 'bi-weekly',
+      'MONTHLY': 'monthly'
+    };
+    return labels[frequency] || frequency.toLowerCase();
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading collaboration schedules...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
@@ -192,13 +156,13 @@ const CollaborationSchedule = () => {
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
                       <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(schedule.status)}`}>
-                        {schedule.status.charAt(0).toUpperCase() + schedule.status.slice(1)}
+                        {schedule.status.charAt(0).toUpperCase() + schedule.status.slice(1).toLowerCase()}
                       </span>
-                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(schedule.team)}`}>
-                        {schedule.team}
+                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(schedule.team.name)}`}>
+                        {schedule.team.name}
                       </span>
                       <span className={`inline-block px-2 py-1 text-xs rounded-full ${getFrequencyColor(schedule.frequency)}`}>
-                        {schedule.frequency}
+                        {getFrequencyLabel(schedule.frequency)}
                       </span>
                     </div>
                     <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
@@ -219,21 +183,19 @@ const CollaborationSchedule = () => {
                 <div className="space-y-3 mb-4">
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Clock size={16} className="mr-3 text-gray-500" />
-                    <span className="font-medium">{schedule.day}</span>
+                    <span className="font-medium">{schedule.dayOfWeek.charAt(0) + schedule.dayOfWeek.slice(1).toLowerCase()}</span>
                     <span className="mx-2">•</span>
-                    <span>{schedule.time}</span>
+                    <span>{schedule.timeSlot}</span>
                   </div>
                   
                   <div className="flex items-start text-sm text-gray-600 dark:text-gray-400">
                     <Users size={16} className="mr-3 text-gray-500 mt-0.5" />
                     <div>
-                      <span className="font-medium">Participants:</span>
+                      <span className="font-medium">Team:</span>
                       <div className="mt-1">
-                        {schedule.participants.map((participant, index) => (
-                          <span key={index} className="block text-xs text-gray-500 dark:text-gray-400">
-                            • {participant}
-                          </span>
-                        ))}
+                        <span className="block text-xs text-gray-500 dark:text-gray-400">
+                          • {schedule.team.name} Members
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -245,7 +207,7 @@ const CollaborationSchedule = () => {
                     Edit Schedule
                   </button>
                   <button className="flex-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-xs font-medium">
-                    {schedule.status === 'active' ? 'Deactivate' : 'Activate'}
+                    {schedule.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
                   </button>
                 </div>
               </div>

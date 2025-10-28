@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Folder, Calendar, Users, Target, AlertCircle, CheckCircle, Clock, MoreVertical } from 'lucide-react';
+import teamCollaborationService from '../../services/teamCollaborationService';
 
 const ActiveProjects = () => {
   const navigate = useNavigate();
@@ -8,8 +9,8 @@ const ActiveProjects = () => {
   const [projects, setProjects] = useState([]);
   const [filteredProjects, setFilteredProjects] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
+  const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
@@ -22,88 +23,7 @@ const ActiveProjects = () => {
   }, [location.search]);
 
   useEffect(() => {
-    // Mock data for projects with different statuses
-    const mockProjects = [
-      {
-        id: 1,
-        name: 'E-commerce Platform Redesign',
-        team: 'Team A',
-        description: 'Complete redesign of the main e-commerce platform with modern UI/UX',
-        progress: 75,
-        deadline: '2025-12-15',
-        status: 'progress',
-        members: 4,
-        tasksCompleted: 20,
-        totalTasks: 20,
-        priority: 'high'
-      },
-      {
-        id: 2,
-        name: 'Mobile App Development',
-        team: 'Team A',
-        description: 'Development of cross-platform mobile application for customer engagement',
-        progress: 45,
-        deadline: '2025-11-20',
-        status: 'in-progress',
-        members: 3,
-        tasksCompleted: 9,
-        totalTasks: 20,
-        priority: 'medium'
-      },
-      {
-        id: 3,
-        name: 'Data Analytics Dashboard',
-        team: 'Team B',
-        description: 'Real-time analytics dashboard for business intelligence',
-        progress: 90,
-        deadline: '2025-08-28',
-        status: 'delayed',
-        members: 3,
-        tasksCompleted: 18,
-        totalTasks: 20,
-        priority: 'high'
-      },
-      {
-        id: 4,
-        name: 'API Integration Project',
-        team: 'Team B',
-        description: 'Integration of third-party APIs for payment processing',
-        progress: 30,
-        deadline: '2025-12-31',
-        status: 'in-progress',
-        members: 2,
-        tasksCompleted: 6,
-        totalTasks: 20,
-        priority: 'medium'
-      },
-      {
-        id: 5,
-        name: 'Cloud Migration',
-        team: 'Team C',
-        description: 'Migration of on-premise infrastructure to cloud platform',
-        progress: 100,
-        deadline: '2025-07-30',
-        status: 'completed',
-        members: 3,
-        tasksCompleted: 20,
-        totalTasks: 20,
-        priority: 'high'
-      },
-      {
-        id: 6,
-        name: 'Security Enhancement',
-        team: 'Team C',
-        description: 'Implementation of enhanced security protocols and measures',
-        progress: 25,
-        deadline: '2025-06-15',
-        status: 'delayed',
-        members: 2,
-        tasksCompleted: 5,
-        totalTasks: 20,
-        priority: 'low'
-      }
-    ];
-    setProjects(mockProjects);
+    fetchProjects();
   }, []);
 
   // Filter projects based on current team
@@ -111,10 +31,22 @@ const ActiveProjects = () => {
     if (currentTeam === 'All Teams') {
       setFilteredProjects(projects);
     } else {
-      const filtered = projects.filter(project => project.team === currentTeam);
+      const filtered = projects.filter(project => project.team.name === currentTeam);
       setFilteredProjects(filtered);
     }
   }, [projects, currentTeam]);
+
+  const fetchProjects = async () => {
+    try {
+      setLoading(true);
+      const projectsData = await teamCollaborationService.getProjects();
+      setProjects(projectsData);
+    } catch (error) {
+      console.error('Error fetching projects:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleBack = () => {
     navigate(-1);
@@ -122,11 +54,11 @@ const ActiveProjects = () => {
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'completed':
+      case 'COMPLETED':
         return <CheckCircle size={16} className="text-green-500" />;
-      case 'in-progress':
+      case 'IN_PROGRESS':
         return <Clock size={16} className="text-blue-500" />;
-      case 'delayed':
+      case 'DELAYED':
         return <AlertCircle size={16} className="text-red-500" />;
       default:
         return <Clock size={16} className="text-gray-500" />;
@@ -135,19 +67,19 @@ const ActiveProjects = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'completed':
+      case 'COMPLETED':
         return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
-      case 'in-progress':
+      case 'IN_PROGRESS':
         return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
-      case 'delayed':
+      case 'DELAYED':
         return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
       default:
         return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
     }
   };
 
-  const getTeamBadgeColor = (team) => {
-    switch (team) {
+  const getTeamBadgeColor = (teamName) => {
+    switch (teamName) {
       case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
       case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
@@ -162,6 +94,27 @@ const ActiveProjects = () => {
       day: 'numeric'
     });
   };
+
+  const getStatusText = (status) => {
+    const statusMap = {
+      'PLANNED': 'planned',
+      'IN_PROGRESS': 'in progress',
+      'COMPLETED': 'completed',
+      'DELAYED': 'delayed'
+    };
+    return statusMap[status] || status.toLowerCase();
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading projects...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
@@ -221,10 +174,10 @@ const ActiveProjects = () => {
                     <div className="flex items-center space-x-2 mb-2">
                       <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
                         {getStatusIcon(project.status)}
-                        <span className="ml-1 capitalize">{project.status.replace('-', ' ')}</span>
+                        <span className="ml-1 capitalize">{getStatusText(project.status)}</span>
                       </span>
-                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(project.team)}`}>
-                        {project.team}
+                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(project.team.name)}`}>
+                        {project.team.name}
                       </span>
                     </div>
                   </div>
@@ -247,9 +200,9 @@ const ActiveProjects = () => {
                   <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                     <div 
                       className={`h-2 rounded-full transition-all duration-300 ${
-                        project.status === 'completed' 
+                        project.status === 'COMPLETED' 
                           ? 'bg-green-500' 
-                          : project.status === 'delayed'
+                          : project.status === 'DELAYED'
                           ? 'bg-red-500'
                           : 'bg-blue-500'
                       }`}
@@ -262,7 +215,7 @@ const ActiveProjects = () => {
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Users size={14} className="mr-2" />
-                    <span>{project.members} members</span>
+                    <span>{project.teamMembers || 0} members</span>
                   </div>
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Target size={14} className="mr-2" />

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Activity, User, Calendar, MessageSquare, FileText, CheckCircle, Clock, AlertCircle, MoreVertical } from 'lucide-react';
+import teamCollaborationService from '../../services/teamCollaborationService';
 
 const TeamActivities = () => {
   const navigate = useNavigate();
@@ -8,8 +9,8 @@ const TeamActivities = () => {
   const [activities, setActivities] = useState([]);
   const [filteredActivities, setFilteredActivities] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
+  const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
@@ -22,118 +23,7 @@ const TeamActivities = () => {
   }, [location.search]);
 
   useEffect(() => {
-    // Mock data for team activities
-    const mockActivities = [
-      {
-        id: 1,
-        type: 'project_update',
-        title: 'E-commerce Platform - Phase 1 Completed',
-        description: 'Completed the user authentication module and payment gateway integration',
-        team: 'Team A',
-        user: 'WS Perera',
-        timestamp: '2025-01-15T10:30:00',
-        status: 'completed',
-        icon: <CheckCircle size={16} />,
-        color: 'text-green-500'
-      },
-      {
-        id: 2,
-        type: 'meeting',
-        title: 'Sprint Planning Meeting',
-        description: 'Weekly sprint planning for mobile app development',
-        team: 'Team A',
-        user: 'Michael Chen',
-        timestamp: '2025-01-15T09:00:00',
-        status: 'completed',
-        icon: <Calendar size={16} />,
-        color: 'text-blue-500'
-      },
-      {
-        id: 3,
-        type: 'code_review',
-        title: 'Pull Request Merged',
-        description: 'Merged PR #45 for dashboard analytics feature',
-        team: 'Team B',
-        user: 'S.S Bandara',
-        timestamp: '2025-01-14T16:45:00',
-        status: 'completed',
-        icon: <CheckCircle size={16} />,
-        color: 'text-green-500'
-      },
-      {
-        id: 4,
-        type: 'discussion',
-        title: 'UI Design Discussion',
-        description: 'Discussed new color scheme and typography for the platform',
-        team: 'Team B',
-        user: 'Y.S.Gamage',
-        timestamp: '2025-01-14T14:20:00',
-        status: 'in-progress',
-        icon: <MessageSquare size={16} />,
-        color: 'text-yellow-500'
-      },
-      {
-        id: 5,
-        type: 'documentation',
-        title: 'API Documentation Updated',
-        description: 'Updated API documentation for new endpoints',
-        team: 'Team C',
-        user: 'Narada Bandara',
-        timestamp: '2025-01-14T11:15:00',
-        status: 'completed',
-        icon: <FileText size={16} />,
-        color: 'text-purple-500'
-      },
-      {
-        id: 6,
-        type: 'issue',
-        title: 'Bug Report - Login Issue',
-        description: 'Reported issue with login on mobile devices',
-        team: 'Team A',
-        user: 'K.K.G.Sumathipala',
-        timestamp: '2025-01-13T15:30:00',
-        status: 'pending',
-        icon: <AlertCircle size={16} />,
-        color: 'text-red-500'
-      },
-      {
-        id: 7,
-        type: 'deployment',
-        title: 'Staging Deployment',
-        description: 'Deployed latest features to staging environment',
-        team: 'Team B',
-        user: 'Y.A.G. Bandara',
-        timestamp: '2025-01-13T13:00:00',
-        status: 'completed',
-        icon: <CheckCircle size={16} />,
-        color: 'text-green-500'
-      },
-      {
-        id: 8,
-        type: 'testing',
-        title: 'QA Testing Completed',
-        description: 'Completed regression testing for release v2.1',
-        team: 'Team A',
-        user: 'S.M. Asma',
-        timestamp: '2025-01-12T17:45:00',
-        status: 'completed',
-        icon: <CheckCircle size={16} />,
-        color: 'text-green-500'
-      },
-      {
-        id: 9,
-        type: 'planning',
-        title: 'Project Roadmap Discussion',
-        description: 'Discussed Q2 2025 project roadmap and priorities',
-        team: 'Team C',
-        user: 'Narada Bandara',
-        timestamp: '2025-01-12T10:00:00',
-        status: 'completed',
-        icon: <Calendar size={16} />,
-        color: 'text-blue-500'
-      }
-    ];
-    setActivities(mockActivities);
+    fetchTeamActivities();
   }, []);
 
   // Filter activities based on current team
@@ -141,10 +31,22 @@ const TeamActivities = () => {
     if (currentTeam === 'All Teams') {
       setFilteredActivities(activities);
     } else {
-      const filtered = activities.filter(activity => activity.team === currentTeam);
+      const filtered = activities.filter(activity => activity.team.name === currentTeam);
       setFilteredActivities(filtered);
     }
   }, [activities, currentTeam]);
+
+  const fetchTeamActivities = async () => {
+    try {
+      setLoading(true);
+      const activitiesData = await teamCollaborationService.getTeamActivities();
+      setActivities(activitiesData);
+    } catch (error) {
+      console.error('Error fetching team activities:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleBack = () => {
     navigate(-1);
@@ -152,19 +54,19 @@ const TeamActivities = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'completed':
+      case 'COMPLETED':
         return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
-      case 'in-progress':
+      case 'IN_PROGRESS':
         return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
-      case 'pending':
+      case 'PENDING':
         return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
       default:
         return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
     }
   };
 
-  const getTeamBadgeColor = (team) => {
-    switch (team) {
+  const getTeamBadgeColor = (teamName) => {
+    switch (teamName) {
       case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
       case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
@@ -174,16 +76,37 @@ const TeamActivities = () => {
 
   const getActivityTypeColor = (type) => {
     switch (type) {
-      case 'project_update': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
-      case 'meeting': return 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300';
-      case 'code_review': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
-      case 'discussion': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
-      case 'documentation': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300';
-      case 'issue': return 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300';
-      case 'deployment': return 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300';
-      case 'testing': return 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300';
-      case 'planning': return 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300';
+      case 'PROJECT_UPDATE': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
+      case 'MEETING': return 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300';
+      case 'CODE_REVIEW': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
+      case 'DISCUSSION': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
+      case 'DOCUMENTATION': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300';
+      case 'ISSUE': return 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300';
+      case 'DEPLOYMENT': return 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300';
+      case 'TESTING': return 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/20 dark:text-cyan-300';
+      case 'PLANNING': return 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300';
       default: return 'bg-gray-50 text-gray-700 dark:bg-gray-700 dark:text-gray-300';
+    }
+  };
+
+  const getActivityIcon = (type) => {
+    switch (type) {
+      case 'PROJECT_UPDATE':
+      case 'CODE_REVIEW':
+      case 'DEPLOYMENT':
+      case 'TESTING':
+        return <CheckCircle size={16} className="text-green-500" />;
+      case 'MEETING':
+      case 'PLANNING':
+        return <Calendar size={16} className="text-blue-500" />;
+      case 'DISCUSSION':
+        return <MessageSquare size={16} className="text-yellow-500" />;
+      case 'DOCUMENTATION':
+        return <FileText size={16} className="text-purple-500" />;
+      case 'ISSUE':
+        return <AlertCircle size={16} className="text-red-500" />;
+      default:
+        return <Activity size={16} className="text-gray-500" />;
     }
   };
 
@@ -210,18 +133,29 @@ const TeamActivities = () => {
 
   const getActivityTypeLabel = (type) => {
     const labels = {
-      'project_update': 'Project Update',
-      'meeting': 'Meeting',
-      'code_review': 'Code Review',
-      'discussion': 'Discussion',
-      'documentation': 'Documentation',
-      'issue': 'Issue',
-      'deployment': 'Deployment',
-      'testing': 'Testing',
-      'planning': 'Planning'
+      'PROJECT_UPDATE': 'Project Update',
+      'MEETING': 'Meeting',
+      'CODE_REVIEW': 'Code Review',
+      'DISCUSSION': 'Discussion',
+      'DOCUMENTATION': 'Documentation',
+      'ISSUE': 'Issue',
+      'DEPLOYMENT': 'Deployment',
+      'TESTING': 'Testing',
+      'PLANNING': 'Planning'
     };
-    return labels[type] || type;
+    return labels[type] || type.replace('_', ' ').toLowerCase();
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading team activities...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
@@ -266,7 +200,7 @@ const TeamActivities = () => {
 
         {/* Activities Timeline */}
         <div className="space-y-4">
-          {filteredActivities.map((activity, index) => (
+          {filteredActivities.map((activity) => (
             <div 
               key={activity.id}
               className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
@@ -274,8 +208,14 @@ const TeamActivities = () => {
               <div className="flex items-start justify-between">
                 <div className="flex items-start space-x-4 flex-1">
                   {/* Activity Icon */}
-                  <div className={`p-2 rounded-full ${activity.color.replace('text', 'bg')} bg-opacity-20`}>
-                    {activity.icon}
+                  <div className={`p-2 rounded-full bg-opacity-20 ${
+                    activity.type === 'PROJECT_UPDATE' || activity.type === 'CODE_REVIEW' || activity.type === 'DEPLOYMENT' || activity.type === 'TESTING' ? 'bg-green-100' :
+                    activity.type === 'MEETING' || activity.type === 'PLANNING' ? 'bg-blue-100' :
+                    activity.type === 'DISCUSSION' ? 'bg-yellow-100' :
+                    activity.type === 'DOCUMENTATION' ? 'bg-purple-100' :
+                    activity.type === 'ISSUE' ? 'bg-red-100' : 'bg-gray-100'
+                  }`}>
+                    {getActivityIcon(activity.type)}
                   </div>
                   
                   {/* Activity Content */}
@@ -285,10 +225,10 @@ const TeamActivities = () => {
                         {activity.title}
                       </h3>
                       <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(activity.status)}`}>
-                        <span className="capitalize">{activity.status.replace('-', ' ')}</span>
+                        <span className="capitalize">{activity.status.toLowerCase().replace('_', ' ')}</span>
                       </span>
-                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(activity.team)}`}>
-                        {activity.team}
+                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(activity.team.name)}`}>
+                        {activity.team.name}
                       </span>
                       <span className={`inline-block px-2 py-1 text-xs rounded-full ${getActivityTypeColor(activity.type)}`}>
                         {getActivityTypeLabel(activity.type)}
@@ -301,7 +241,7 @@ const TeamActivities = () => {
                     
                     <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                       <User size={14} className="mr-1" />
-                      <span className="mr-4">{activity.user}</span>
+                      <span className="mr-4">{activity.user.name}</span>
                       <Calendar size={14} className="mr-1" />
                       <span>{formatDate(activity.timestamp)}</span>
                     </div>

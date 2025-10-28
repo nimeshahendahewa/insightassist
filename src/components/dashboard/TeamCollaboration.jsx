@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Users, Folder, Activity, Calendar, Target, MessageCircle, Filter, X } from 'lucide-react';
+import teamCollaborationService from '../../services/teamCollaborationService';
 
 const TeamCollaboration = () => {
   const navigate = useNavigate();
@@ -11,50 +12,29 @@ const TeamCollaboration = () => {
   const [deadlinesCount, setDeadlinesCount] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
   const [teamFilter, setTeamFilter] = useState('All Team');
-  
-  // Mock data for different teams
-  const [teamData, setTeamData] = useState({
-    'All Team': { 
-      teamCount: 9,
-      projectsCount: 12,
-      activitiesCount: 24,
-      meetingsCount: 8,
-      deadlinesCount: 5
-    },
-    'Team A': { 
-      teamCount: 4,
-      projectsCount: 5,
-      activitiesCount: 12,
-      meetingsCount: 3,
-      deadlinesCount: 2
-    },
-    'Team B': { 
-      teamCount: 3,
-      projectsCount: 4,
-      activitiesCount: 8,
-      meetingsCount: 3,
-      deadlinesCount: 2
-    },
-    'Team C': { 
-      teamCount: 2,
-      projectsCount: 3,
-      activitiesCount: 4,
-      meetingsCount: 2,
-      deadlinesCount: 1
-    }
-  });
+  const [teams, setTeams] = useState(['All Team', 'Team A', 'Team B', 'Team C']);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    updateTeamData(teamFilter);
+    fetchTeamStats();
   }, [teamFilter]);
 
-  const updateTeamData = (team) => {
-    const data = teamData[team];
-    setTeamCount(data.teamCount || 0);
-    setProjectsCount(data.projectsCount || 0);
-    setActivitiesCount(data.activitiesCount || 0);
-    setMeetingsCount(data.meetingsCount || 0);
-    setDeadlinesCount(data.deadlinesCount || 0);
+  const fetchTeamStats = async () => {
+    try {
+      setLoading(true);
+      const team = teamFilter === 'All Team' ? null : teamFilter;
+      const stats = await teamCollaborationService.getTeamStats(team);
+      
+      setTeamCount(stats.teamCount || 0);
+      setProjectsCount(stats.projectsCount || 0);
+      setActivitiesCount(stats.activitiesCount || 0);
+      setMeetingsCount(stats.meetingsCount || 0);
+      setDeadlinesCount(stats.deadlinesCount || 0);
+    } catch (error) {
+      console.error('Error fetching team stats:', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   // Card data - now with team-specific paths
@@ -144,6 +124,17 @@ const TeamCollaboration = () => {
     return `Manage ${teamFilter} `;
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading team data...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 relative">
       {/* Blur overlay when filters are open */}
@@ -172,7 +163,7 @@ const TeamCollaboration = () => {
             <div className="mb-6">
               <h3 className="text-md font-medium text-gray-700 dark:text-gray-300 mb-3">Select Team</h3>
               <div className="space-y-2">
-                {['All Team', 'Team A', 'Team B', 'Team C'].map(team => (
+                {teams.map(team => (
                   <div key={team} className="flex items-center py-2">
                     <input
                       type="radio"
@@ -233,6 +224,9 @@ const TeamCollaboration = () => {
               </div>
               <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
               <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
+              <div className="text-2xl font-bold text-gray-800 dark:text-white">
+                {card.count}
+              </div>
             </div>
           ))}
         </div>

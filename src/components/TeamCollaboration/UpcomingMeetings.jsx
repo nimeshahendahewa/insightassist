@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, Users, MapPin, Video, MoreVertical } from 'lucide-react';
+import teamCollaborationService from '../../services/teamCollaborationService';
 
 const UpcomingMeetings = () => {
   const navigate = useNavigate();
@@ -8,8 +9,8 @@ const UpcomingMeetings = () => {
   const [meetings, setMeetings] = useState([]);
   const [filteredMeetings, setFilteredMeetings] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
+  const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const teamFromUrl = urlParams.get('team');
@@ -22,88 +23,7 @@ const UpcomingMeetings = () => {
   }, [location.search]);
 
   useEffect(() => {
-    // Mock data for meetings
-    const mockMeetings = [
-      {
-        id: 1,
-        title: 'Sprint Planning - Q1 2025',
-        team: 'Team A',
-        date: '2025-01-20',
-        time: '10:00',
-        duration: '60 mins',
-        type: 'planning',
-        participants: 5,
-        location: 'Conference Room A',
-        description: 'Quarterly sprint planning session for Q1 2025 projects',
-        status: 'scheduled'
-      },
-      {
-        id: 2,
-        title: 'UI/UX Design Review',
-        team: 'Team A',
-        date: '2025-01-18',
-        time: '14:30',
-        duration: '45 mins',
-        type: 'review',
-        participants: 4,
-        location: 'Zoom Meeting',
-        description: 'Review of new UI designs for mobile app',
-        status: 'scheduled'
-      },
-      {
-        id: 3,
-        title: 'Backend Architecture Discussion',
-        team: 'Team B',
-        date: '2025-01-19',
-        time: '11:00',
-        duration: '90 mins',
-        type: 'technical',
-        participants: 3,
-        location: 'Conference Room B',
-        description: 'Discussion about microservices architecture implementation',
-        status: 'scheduled'
-      },
-      {
-        id: 4,
-        title: 'Client Demo - E-commerce Platform',
-        team: 'Team A',
-        date: '2025-01-22',
-        time: '15:00',
-        duration: '120 mins',
-        type: 'demo',
-        participants: 6,
-        location: 'Client Office',
-        description: 'Demo of new e-commerce features to client stakeholders',
-        status: 'scheduled'
-      },
-      {
-        id: 5,
-        title: 'Code Review Session',
-        team: 'Team B',
-        date: '2025-01-17',
-        time: '16:00',
-        duration: '60 mins',
-        type: 'review',
-        participants: 3,
-        location: 'Google Meet',
-        description: 'Weekly code review for recent pull requests',
-        status: 'scheduled'
-      },
-      {
-        id: 6,
-        title: 'Project Kickoff - Security Enhancement',
-        team: 'Team C',
-        date: '2025-01-21',
-        time: '09:30',
-        duration: '90 mins',
-        type: 'kickoff',
-        participants: 4,
-        location: 'Conference Room C',
-        description: 'Kickoff meeting for new security enhancement project',
-        status: 'scheduled'
-      }
-    ];
-    setMeetings(mockMeetings);
+    fetchMeetings();
   }, []);
 
   // Filter meetings based on current team
@@ -111,17 +31,29 @@ const UpcomingMeetings = () => {
     if (currentTeam === 'All Teams') {
       setFilteredMeetings(meetings);
     } else {
-      const filtered = meetings.filter(meeting => meeting.team === currentTeam);
+      const filtered = meetings.filter(meeting => meeting.team.name === currentTeam);
       setFilteredMeetings(filtered);
     }
   }, [meetings, currentTeam]);
+
+  const fetchMeetings = async () => {
+    try {
+      setLoading(true);
+      const meetingsData = await teamCollaborationService.getMeetings();
+      setMeetings(meetingsData);
+    } catch (error) {
+      console.error('Error fetching meetings:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleBack = () => {
     navigate(-1);
   };
 
-  const getTeamBadgeColor = (team) => {
-    switch (team) {
+  const getTeamBadgeColor = (teamName) => {
+    switch (teamName) {
       case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
       case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
@@ -131,11 +63,12 @@ const UpcomingMeetings = () => {
 
   const getMeetingTypeColor = (type) => {
     switch (type) {
-      case 'planning': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
-      case 'review': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
-      case 'technical': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
-      case 'demo': return 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300';
-      case 'kickoff': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300';
+      case 'PLANNING': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
+      case 'REVIEW': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
+      case 'TECHNICAL': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
+      case 'DEMO': return 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300';
+      case 'KICKOFF': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300';
+      case 'RETROSPECTIVE': return 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300';
       default: return 'bg-gray-50 text-gray-700 dark:bg-gray-700 dark:text-gray-300';
     }
   };
@@ -149,11 +82,42 @@ const UpcomingMeetings = () => {
     });
   };
 
+  const formatTime = (timeString) => {
+    return new Date(`1970-01-01T${timeString}`).toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+  };
+
   const isMeetingToday = (dateString) => {
     const today = new Date().toDateString();
     const meetingDate = new Date(dateString).toDateString();
     return today === meetingDate;
   };
+
+  const getMeetingTypeLabel = (type) => {
+    const labels = {
+      'PLANNING': 'Planning',
+      'REVIEW': 'Review',
+      'TECHNICAL': 'Technical',
+      'DEMO': 'Demo',
+      'KICKOFF': 'Kickoff',
+      'RETROSPECTIVE': 'Retrospective'
+    };
+    return labels[type] || type.toLowerCase();
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading meetings...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
@@ -208,16 +172,16 @@ const UpcomingMeetings = () => {
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
-                      {isMeetingToday(meeting.date) && (
+                      {isMeetingToday(meeting.meetingDate) && (
                         <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
                           Today
                         </span>
                       )}
-                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(meeting.team)}`}>
-                        {meeting.team}
+                      <span className={`inline-block px-2 py-1 text-xs rounded-full ${getTeamBadgeColor(meeting.team.name)}`}>
+                        {meeting.team.name}
                       </span>
                       <span className={`inline-block px-2 py-1 text-xs rounded-full ${getMeetingTypeColor(meeting.type)}`}>
-                        {meeting.type.charAt(0).toUpperCase() + meeting.type.slice(1)}
+                        {getMeetingTypeLabel(meeting.type)}
                       </span>
                     </div>
                     <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
@@ -238,16 +202,16 @@ const UpcomingMeetings = () => {
                 <div className="space-y-3">
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Calendar size={16} className="mr-3 text-gray-500" />
-                    <span>{formatDate(meeting.date)}</span>
+                    <span>{formatDate(meeting.meetingDate)}</span>
                   </div>
                   
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Clock size={16} className="mr-3 text-gray-500" />
-                    <span>{meeting.time} • {meeting.duration}</span>
+                    <span>{formatTime(meeting.meetingTime)} • {meeting.duration}</span>
                   </div>
                   
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    {meeting.location.includes('Zoom') || meeting.location.includes('Meet') ? (
+                    {meeting.location.includes('Zoom') || meeting.location.includes('Meet') || meeting.location.includes('Google') ? (
                       <Video size={16} className="mr-3 text-gray-500" />
                     ) : (
                       <MapPin size={16} className="mr-3 text-gray-500" />
@@ -257,7 +221,7 @@ const UpcomingMeetings = () => {
                   
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Users size={16} className="mr-3 text-gray-500" />
-                    <span>{meeting.participants} participants</span>
+                    <span>{meeting.participantsCount} participants</span>
                   </div>
                 </div>
 
