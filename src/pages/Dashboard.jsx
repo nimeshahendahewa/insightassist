@@ -9,8 +9,11 @@ import Notifications from '../components/dashboard/Notifications'
 import Header from '../components/Header'
 import Calendar from '../components/dashboard/Calender'
 import TeamMembers from '../components/TeamCollaboration/TeamMembers'
-
-
+import ActiveProjects from '../components/TeamCollaboration/ActiveProjects'
+import TeamActivities from '../components/TeamCollaboration/TeamActivities'
+import UpcomingMeetings from '../components/TeamCollaboration/UpcomingMeetings'
+import CollaborationSchedule from '../components/TeamCollaboration/CollaborationSchedule'
+import Deadlines from '../components/TeamCollaboration/Deadlines'
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -30,7 +33,22 @@ const Dashboard = () => {
             <Route path="calendar" element={<Calendar />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="settings" element={<Settings />} />
+            
             <Route path="team-members" element={<TeamMembers />} />
+            <Route path="active-projects" element={<ActiveProjects />} />
+            <Route path="team-activities" element={<TeamActivities />} />
+            <Route path="upcoming-meetings" element={<UpcomingMeetings />} />
+            <Route path="collaboration-schedule" element={<CollaborationSchedule />} />
+            <Route path="deadlines" element={<Deadlines />} />
+            
+            {/* Team-specific routes */}
+            <Route path="teams/:teamId/team-members" element={<TeamMembers />} />
+            <Route path="teams/:teamId/active-projects" element={<ActiveProjects />} />
+            <Route path="teams/:teamId/team-activities" element={<TeamActivities />} />
+            <Route path="teams/:teamId/upcoming-meetings" element={<UpcomingMeetings />} />
+            <Route path="teams/:teamId/collaboration-schedule" element={<CollaborationSchedule />} />
+            <Route path="teams/:teamId/deadlines" element={<Deadlines />} />
+            
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
           </Routes>
         </main>
@@ -38,4 +56,5 @@ const Dashboard = () => {
     </div>
   )
 }
+
 export default Dashboard
