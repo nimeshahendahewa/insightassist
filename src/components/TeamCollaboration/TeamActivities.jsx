@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Activity, User, Calendar, MessageSquare, FileText, CheckCircle, Clock, AlertCircle, MoreVertical } from 'lucide-react';
+import { ArrowLeft, Activity, User, Calendar, MessageSquare, FileText, CheckCircle, Clock, AlertCircle, MoreVertical, Plus } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 const TeamActivities = () => {
@@ -183,12 +183,18 @@ const TeamActivities = () => {
           </div>
           
           {/* Team Badge */}
+          <div className="flex items-center space-x-3">
           <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
             <div className="flex items-center">
               <Activity size={16} className="mr-2" />
               {currentTeam}
             </div>
           </div>
+          <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+           <Plus size={16} className="mr-2" />
+               Manage Activity
+             </button>
+         </div>
         </div>
 
         {/* Activities Count */}
@@ -248,9 +254,7 @@ const TeamActivities = () => {
                   </div>
                 </div>
                 
-                <button className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
-                  <MoreVertical size={16} className="text-gray-500 dark:text-gray-400" />
-                </button>
+                
               </div>
             </div>
           ))}

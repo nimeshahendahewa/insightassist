@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Mail, Phone, MapPin, Users } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Users, Plus } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 const TeamMembers = () => {
@@ -95,17 +95,28 @@ const TeamMembers = () => {
                   : `Members of ${currentTeam}`
                 }
               </p>
+              
             </div>
+            
           </div>
+         
           
           {/* Team Badge */}
-          <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
-            <div className="flex items-center">
-              <Users size={16} className="mr-2" />
-              {currentTeam}
+          <div className="flex items-center space-x-3">
+            <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
+              <div className="flex items-center">
+                <Users size={16} className="mr-2" />
+                {currentTeam}
             </div>
           </div>
+           <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <Plus size={16} className="mr-2" />
+              Manage Member
+            </button>
+          </div>
         </div>
+
+
 
         {/* Members Count */}
         <div className="mb-6">

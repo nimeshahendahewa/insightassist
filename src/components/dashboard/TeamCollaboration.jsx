@@ -224,7 +224,7 @@ const TeamCollaboration = () => {
               </div>
               <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 text-center">{card.title}</h2>
               <p className="text-gray-600 dark:text-gray-400 text-center mb-4">{card.description}</p>
-              <div className="text-2xl font-bold text-gray-800 dark:text-white">
+              <div className="text-1xl font-bold text-gray-800 dark:text-white">
                 {card.count}
               </div>
             </div>

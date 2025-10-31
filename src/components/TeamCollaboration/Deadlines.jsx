@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Target, Calendar, AlertCircle, CheckCircle, Clock, MoreVertical } from 'lucide-react';
+import { ArrowLeft, Target, Calendar, AlertCircle, CheckCircle, Clock, Plus } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 const Deadlines = () => {
@@ -149,21 +149,29 @@ const Deadlines = () => {
               <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
                 Deadlines
               </h1>
+              
               <p className="text-gray-600 dark:text-gray-400 mt-1">
                 {currentTeam === 'All Teams' 
                   ? 'All project deadlines across teams' 
                   : `Deadlines for ${currentTeam}`
                 }
               </p>
+               
             </div>
           </div>
           
           {/* Team Badge */}
+          <div className="flex items-center space-x-3">
           <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
             <div className="flex items-center">
               <Target size={16} className="mr-2" />
               {currentTeam}
             </div>
+            </div>
+              <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                <Plus size={16} className="mr-2" />
+                 Manage Deadline
+               </button>
           </div>
         </div>
 
@@ -201,10 +209,13 @@ const Deadlines = () => {
                       {deadline.title}
                     </h3>
                   </div>
-                  <button className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
-                    <MoreVertical size={16} className="text-gray-500 dark:text-gray-400" />
-                  </button>
+                  
+                  
                 </div>
+
+                
+
+
 
                 {/* Deadline Description */}
                 <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
@@ -230,15 +241,7 @@ const Deadlines = () => {
                   </span>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex space-x-2 mt-4">
-                  <button className="flex-1 bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition-colors text-xs font-medium">
-                    Mark Complete
-                  </button>
-                  <button className="flex-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-xs font-medium">
-                    Edit Deadline
-                  </button>
-                </div>
+                
               </div>
             </div>
           ))}

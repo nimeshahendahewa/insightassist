@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Clock, Users, Plus, MoreVertical } from 'lucide-react';
+import { ArrowLeft, Clock, Users, Plus, } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 const CollaborationSchedule = () => {
@@ -131,7 +131,7 @@ const CollaborationSchedule = () => {
             </div>
             <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
               <Plus size={16} className="mr-2" />
-              Add Schedule
+              Manage Schedule
             </button>
           </div>
         </div>
@@ -169,9 +169,7 @@ const CollaborationSchedule = () => {
                       {schedule.title}
                     </h3>
                   </div>
-                  <button className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
-                    <MoreVertical size={16} className="text-gray-500 dark:text-gray-400" />
-                  </button>
+                  
                 </div>
 
                 {/* Schedule Purpose */}
@@ -201,15 +199,7 @@ const CollaborationSchedule = () => {
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex space-x-2 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <button className="flex-1 bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition-colors text-xs font-medium">
-                    Edit Schedule
-                  </button>
-                  <button className="flex-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-xs font-medium">
-                    {schedule.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
-                  </button>
-                </div>
+                
               </div>
             </div>
           ))}
