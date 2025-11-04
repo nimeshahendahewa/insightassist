@@ -1,114 +1,104 @@
-import React, { useEffect, useState, createContext, useContext } from 'react'
+import React, { createContext, useState, useContext, useEffect } from 'react';
 
-const AuthContext = createContext(undefined)
+const AuthContext = createContext();
 
-
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
-  const [error, setError] = useState(null)
+  const [user, setUser] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('insightAssistUser')
-    if (savedUser) {
-      try {
-        setUser(JSON.parse(savedUser))
-      } catch (e) {
-        localStorage.removeItem('insightAssistUser')
-      }
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
     }
-  }, [])
+  }, []);
 
   const login = async (username, password) => {
-    setError(null)
-    
     try {
+      setLoading(true);
+      setError('');
       const response = await fetch('http://localhost:8080/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ username, password }),
-      })
-      
+      });
+
       if (response.ok) {
-        const userData = await response.json()
-        setUser(userData)
-        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
-        return true
+        const userData = await response.json();
+        setUser(userData);
+        localStorage.setItem('user', JSON.stringify(userData));
+        return true;
       } else {
-        const errorData = await response.json()
-        setError(errorData.message || 'Invalid username or password')
-        return false
+        const errorData = await response.json();
+        setError(errorData.message || 'Login failed');
+        return false;
       }
     } catch (error) {
-      setError('Network error. Please try again.')
-      return false
+      setError('Network error. Please try again.');
+      return false;
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
-  
-   const signup = async (password, name, email) => {
-    setError(null)
-    
+  const signup = async (password, name, email) => {
     try {
+      setLoading(true);
+      setError('');
       const response = await fetch('http://localhost:8080/api/auth/signup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ 
-          password, 
-          name, 
-          email
-        }),
-      })
-      
+        body: JSON.stringify({ password, name, email }),
+      });
+
       if (response.ok) {
-        const userData = await response.json()
-        setUser(userData)
-        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
-        return true
+        const userData = await response.json();
+        setUser(userData);
+        localStorage.setItem('user', JSON.stringify(userData));
+        return true;
       } else {
-        const errorData = await response.json()
-        setError(errorData.message || 'Registration failed')
-        return false
+        const errorData = await response.json();
+        setError(errorData.message || 'Signup failed');
+        return false;
       }
     } catch (error) {
-      setError('Network error. Please try again.')
-      return false
+      setError('Network error. Please try again.');
+      return false;
+    } finally {
+      setLoading(false);
     }
-  }
-    
-    
-  const logout = () => {
-    setUser(null)
-    localStorage.removeItem('insightAssistUser')
-     window.location.href = '/login'
-  }
+  };
 
+  const logout = () => {
+    setUser(null);
+    localStorage.removeItem('user');
+  };
+
+  const value = {
+    user,
+    error,
+    loading,
+    login,
+    signup,
+    logout
+  };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: !!user,
-        login,
-        signup,
-        logout,
-        error,
-        setError,
-      }}
-    >
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
-  )
-}
-
-export const useAuth = () => {
-  const context = useContext(AuthContext)
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider')
-  }
-  return context
-}
+  );
+};

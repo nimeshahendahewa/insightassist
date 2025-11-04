@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 
 
 
+
 //import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
@@ -28,12 +29,16 @@ function App() {
                 path="/dashboard/*"
                 element={
                   
+                  
                     <Dashboard />
                   
+                    
                 }
+                
               />
               <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
+            
           </div>
         </AuthProvider>
       </ThemeProvider>
