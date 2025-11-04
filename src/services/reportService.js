@@ -15,27 +15,23 @@ const reportService = {
 
   uploadReport: async (formData) => {
     const response = await axios.post(`${API_BASE_URL}/upload`, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
     });
     return response.data;
   },
 
-  downloadReport: async (id) => {
-    const response = await axios.get(`${API_BASE_URL}/${id}/download`, {
+  downloadReport: async (reportId) => {
+    const response = await axios.get(`${API_BASE_URL}/download/${reportId}`, {
       responseType: 'blob',
     });
-    return response.data;
+    return response;
   },
 
-  viewReport: async (id) => {
-    const response = await axios.get(`${API_BASE_URL}/${id}/view`, {
-      responseType: 'blob',
-    });
+  deleteReport: async (reportId) => {
+    const response = await axios.delete(`${API_BASE_URL}/${reportId}`);
     return response.data;
-  },
-
-  deleteReport: async (id) => {
-    await axios.delete(`${API_BASE_URL}/${id}`);
   },
 };
 

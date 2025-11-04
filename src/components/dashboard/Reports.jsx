@@ -1,66 +1,63 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  ArrowLeft, 
-  FileText, 
-  Download, 
-  Plus, 
-  Search, 
-  BarChart3,
-  Users,
-  TrendingUp,
-  MoreVertical,
-  Eye,
-  Calendar,
-  User,
-  Upload,
-  X
-} from 'lucide-react';
+import { ArrowLeft, FileText, Download, Plus, Trash2 } from 'lucide-react';
 import reportService from '../../services/reportService';
-import { useAuth } from '../../contexts/AuthContext';
+import { useAuth } from '../../contexts/AuthContext'; // Import useAuth
 
 const Reports = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user } = useAuth(); // Get the logged-in user from AuthContext
   const [reports, setReports] = useState([]);
-  const [filteredReports, setFilteredReports] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [showUploadForm, setShowUploadForm] = useState(false);
-  const [uploadLoading, setUploadLoading] = useState(false);
-  const [selectedReportType, setSelectedReportType] = useState(null);
-
-  // Upload form state
-  const [uploadForm, setUploadForm] = useState({
+  const [selectedType, setSelectedType] = useState('PERFORMANCE');
+  const [loading, setLoading] = useState(true);
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [uploadData, setUploadData] = useState({
     name: '',
     description: '',
     type: 'PERFORMANCE',
     file: null
   });
 
-  useEffect(() => {
-    fetchReports();
-  }, []);
+  const reportTypes = [
+    {
+      id: 1,
+      title: 'Performance Reports',
+      description: 'Analytics across teams',
+      type: 'PERFORMANCE',
+      icon: <FileText size={32} className="text-blue-600" />,
+      color: 'bg-blue-100'
+    },
+    {
+      id: 2,
+      title: 'Financial Reports',
+      description: 'Budget, expense and revenue analysis',
+      type: 'FINANCIAL',
+      icon: <FileText size={32} className="text-green-600" />,
+      color: 'bg-green-100'
+    },
+    {
+      id: 3,
+      title: 'Team Reports',
+      description: 'Productivity, collaboration and resource utilization',
+      type: 'TEAM',
+      icon: <FileText size={32} className="text-purple-600" />,
+      color: 'bg-purple-100'
+    }
+  ];
 
   useEffect(() => {
-    let filtered = reports;
-    
-    if (searchTerm) {
-      filtered = filtered.filter(report => 
-        report.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        report.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        report.type.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-    
-    setFilteredReports(filtered);
-  }, [reports, searchTerm]);
+    fetchReports();
+  }, [selectedType]);
 
   const fetchReports = async () => {
     try {
-      const reportsData = await reportService.getAllReports();
+      setLoading(true);
+      const reportsData = await reportService.getReportsByType(selectedType);
       setReports(reportsData);
     } catch (error) {
       console.error('Error fetching reports:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -68,215 +65,380 @@ const Reports = () => {
     navigate(-1);
   };
 
-  const handleUploadReport = async (e) => {
-    e.preventDefault();
-    if (!uploadForm.file || !uploadForm.name || !uploadForm.description) {
-      alert('Please fill all fields and select a file');
-      return;
-    }
-
-    setUploadLoading(true);
-    try {
-      const formData = new FormData();
-      formData.append('file', uploadForm.file);
-      formData.append('name', uploadForm.name);
-      formData.append('description', uploadForm.description);
-      formData.append('type', uploadForm.type);
-      formData.append('createdBy', user?.name || 'Unknown User');
-
-      await reportService.uploadReport(formData);
-      
-      // Reset form and refresh reports
-      setUploadForm({
-        name: '',
-        description: '',
-        type: 'PERFORMANCE',
-        file: null
-      });
-      setShowUploadForm(false);
-      fetchReports();
-      
-      alert('Report uploaded successfully!');
-    } catch (error) {
-      console.error('Error uploading report:', error);
-      alert('Error uploading report. Please try again.');
-    } finally {
-      setUploadLoading(false);
-    }
+  const handleTypeSelect = (type) => {
+    setSelectedType(type);
   };
 
-  const handleViewReport = async (reportId) => {
+  const handleDownloadReport = async (reportId, fileName) => {
     try {
-      const blob = await reportService.viewReport(reportId);
+      const response = await reportService.downloadReport(reportId);
+      const blob = new Blob([response.data]);
       const url = window.URL.createObjectURL(blob);
-      window.open(url, '_blank');
-    } catch (error) {
-      console.error('Error viewing report:', error);
-      alert('Error viewing report. Please try again.');
-    }
-  };
-
-  const handleDownloadReport = async (reportId, reportName) => {
-    try {
-      const blob = await reportService.downloadReport(reportId);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = reportName.replace(/\s+/g, '_') + '.pdf';
-      document.body.appendChild(a);
-      a.click();
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
     } catch (error) {
       console.error('Error downloading report:', error);
       alert('Error downloading report. Please try again.');
     }
   };
 
-  const handleCardClick = (reportType) => {
-    navigate(`/dashboard/reports/${reportType.toLowerCase()}`);
-  };
-
-  const getReportTypeColor = (type) => {
-    switch (type) {
-      case 'PERFORMANCE': return 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300';
-      case 'FINANCIAL': return 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300';
-      case 'TEAM': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
-      case 'PROJECT': return 'bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300';
-      case 'DESIGN': return 'bg-pink-50 text-pink-700 dark:bg-pink-900/20 dark:text-pink-300';
-      case 'SECURITY': return 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300';
-      case 'PLANNING': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300';
-      default: return 'bg-gray-50 text-gray-700 dark:bg-gray-700 dark:text-gray-300';
+  const handleDeleteReport = async (reportId) => {
+    if (window.confirm('Are you sure you want to delete this report?')) {
+      try {
+        await reportService.deleteReport(reportId);
+        fetchReports();
+      } catch (error) {
+        console.error('Error deleting report:', error);
+        alert('Error deleting report. Please try again.');
+      }
     }
   };
 
-  const getReportIcon = (type) => {
-    switch (type) {
-      case 'PERFORMANCE': return <TrendingUp size={20} />;
-      case 'FINANCIAL': return <BarChart3 size={20} />;
-      case 'TEAM': return <Users size={20} />;
-      case 'PROJECT': return <FileText size={20} />;
-      default: return <FileText size={20} />;
+  const handleUploadSubmit = async (e) => {
+    e.preventDefault();
+    if (!uploadData.file) {
+      alert('Please select a file to upload.');
+      return;
+    }
+
+    // Check if user is logged in
+    if (!user) {
+      alert('Please log in to upload reports.');
+      return;
+    }
+
+    try {
+      const formData = new FormData();
+      formData.append('file', uploadData.file);
+      formData.append('name', uploadData.name);
+      formData.append('description', uploadData.description);
+      formData.append('type', uploadData.type);
+      formData.append('createdBy', user.name); // Use actual user's name
+
+      await reportService.uploadReport(formData);
+      setUploadModalOpen(false);
+      setUploadData({ 
+        name: '', 
+        description: '', 
+        type: 'PERFORMANCE', 
+        file: null 
+      });
+      
+      // Refresh the reports list for the selected type
+      fetchReports();
+    } catch (error) {
+      console.error('Error uploading report:', error);
+      alert('Error uploading report. Please try again.');
     }
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setUploadData({
+        ...uploadData,
+        file: file
+      });
+    }
   };
 
   const formatFileSize = (bytes) => {
-    if (bytes === 0) return '0 Bytes';
+    if (!bytes) return '0 Bytes';
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  const reportTypes = [
-    {
-      id: 1,
-      title: 'Performance Reports',
-      description: 'Analytics & Insights on Your Performance Data ',
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  const getCurrentTypeData = () => {
+    return reportTypes.find(type => type.type === selectedType);
+  };
+
+  const resetUploadForm = () => {
+    setUploadData({
+      name: '',
+      description: '',
       type: 'PERFORMANCE',
-      icon: <TrendingUp size={32} className="text-blue-600 dark:text-blue-400" />,
-      color: 'bg-blue-100 dark:bg-blue-900/30'
-    },
-    {
-      id: 2,
-      title: 'Financial Reports',
-      description: 'Analytics & Insights on Your Financial Data',
-      type: 'FINANCIAL',
-      icon: <BarChart3 size={32} className="text-green-600 dark:text-green-400" />,
-      color: 'bg-green-100 dark:bg-green-900/30'
-    },
-    {
-      id: 3,
-      title: 'Team Reports',
-      description: 'Analytics & Insights on Your Team Data',
-      type: 'TEAM',
-      icon: <Users size={32} className="text-purple-600 dark:text-purple-400" />,
-      color: 'bg-purple-100 dark:bg-purple-900/30'
-    }
-  ];
+      file: null
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 p-6 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading reports...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
+    <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center">
             <button 
               onClick={handleBack}
-              className="mr-4 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              className="mr-4 p-2 rounded-lg hover:bg-gray-200 transition-colors"
             >
-              <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400" />
+              <ArrowLeft size={20} className="text-gray-600" />
             </button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
+              <h1 className="text-3xl font-bold text-gray-800">
                 Report Generation
               </h1>
-              <p className="text-gray-600 dark:text-gray-400 mt-1">
-                Upload, view and manage all your reports
+              <p className="text-gray-600 mt-1">
+                Manage and view all reports
               </p>
             </div>
           </div>
           
           <button 
-            onClick={() => setShowUploadForm(true)}
+            onClick={() => setUploadModalOpen(true)}
             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <Plus size={18} className="mr-2" />
-            Report Generate 
+            Upload Report
           </button>
         </div>
 
-        
-        
-
-        {/* Search Bar */}
-        <div className="mb-6">
-          <div className="relative max-w-md">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search size={20} className="text-gray-400" />
-            </div>
-            <input
-              type="text"
-              placeholder="Search reports..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 pr-4 py-2 w-full border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-        </div>
-
-        {/* Report Types Grid */}
+        {/* Report Type Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {reportTypes.map(type => (
             <div 
               key={type.id}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-              onClick={() => handleCardClick(type.type)}
+              className={`bg-white rounded-xl shadow-md p-6 cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 border-2 ${
+                selectedType === type.type ? 'border-blue-500' : 'border-transparent'
+              }`}
+              onClick={() => handleTypeSelect(type.type)}
             >
               <div className={`rounded-full p-3 mb-4 ${type.color} inline-flex`}>
                 {type.icon}
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">
                 {type.title}
               </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-gray-600 text-sm">
                 {type.description}
               </p>
-             
             </div>
           ))}
         </div>
-          
 
+        {/* Reports List */}
+        <div className="bg-white rounded-xl shadow-md">
+          <div className="p-6 border-b border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-xl font-semibold text-gray-800">
+                  {getCurrentTypeData()?.title}
+                </h2>
+                <p className="text-gray-600 mt-1">
+                  {reports.length} report{reports.length !== 1 ? 's' : ''} available
+                </p>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                  selectedType === 'PERFORMANCE' ? 'bg-blue-100 text-blue-800' :
+                  selectedType === 'FINANCIAL' ? 'bg-green-100 text-green-800' :
+                  'bg-purple-100 text-purple-800'
+                }`}>
+                  {selectedType.charAt(0) + selectedType.slice(1).toLowerCase()}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Report Details
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    File Info
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Created
+                  </th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {reports.map(report => (
+                  <tr key={report.id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4">
+                      <div>
+                        <div className="text-sm font-medium text-gray-900">
+                          {report.name}
+                        </div>
+                        <div className="text-sm text-gray-500 mt-1">
+                          {report.description}
+                        </div>
+                        <div className="text-xs text-gray-400 mt-1">
+                          By {report.createdBy}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm text-gray-900">
+                        {report.fileName}
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        {formatFileSize(report.fileSize)}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-gray-900">
+                      {formatDate(report.createdAt)}
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex items-center justify-end space-x-2">
+                        <button 
+                          onClick={() => handleDownloadReport(report.id, report.fileName)}
+                          className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                          title="Download Report"
+                        >
+                          <Download size={18} />
+                        </button>
+                        <button 
+                          onClick={() => handleDeleteReport(report.id)}
+                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          title="Delete Report"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Empty State */}
+          {reports.length === 0 && (
+            <div className="text-center py-12">
+              <FileText size={64} className="mx-auto text-gray-400 mb-4" />
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                No reports found
+              </h3>
+              <p className="text-gray-500">
+                No {selectedType.toLowerCase()} reports available.
+              </p>
+            </div>
+          )}
+        </div>
       </div>
+
+      {/* Upload Modal */}
+      {uploadModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 className="text-xl font-semibold mb-4">Upload New Report</h3>
+            <form onSubmit={handleUploadSubmit}>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Report Type *
+                  </label>
+                  <select
+                    value={uploadData.type}
+                    onChange={(e) => setUploadData({...uploadData, type: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  >
+                    <option value="PERFORMANCE">Performance Report</option>
+                    <option value="FINANCIAL">Financial Report</option>
+                    <option value="TEAM">Team Report</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Report Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={uploadData.name}
+                    onChange={(e) => setUploadData({...uploadData, name: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Enter report name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Description *
+                  </label>
+                  <textarea
+                    required
+                    value={uploadData.description}
+                    onChange={(e) => setUploadData({...uploadData, description: e.target.value})}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    rows="3"
+                    placeholder="Enter report description"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Select File *
+                  </label>
+                  <input
+                    type="file"
+                    required
+                    onChange={handleFileChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"
+                  />
+                  {uploadData.file && (
+                    <p className="text-sm text-green-600 mt-1">
+                      Selected: {uploadData.file.name}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="flex space-x-3 mt-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUploadModalOpen(false);
+                    resetUploadForm();
+                  }}
+                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                  Upload Report
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
