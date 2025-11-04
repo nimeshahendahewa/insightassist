@@ -25,7 +25,7 @@ const Chatbot = () => {
     setTimeout(() => {
       const botResponse = {
         id: messages.length + 2,
-        text: "THank you for your message! How can I assist you further?",
+        text: "Thank you for your message! How can I assist you further?",
         sender: 'bot'
       };
       setMessages(prev => [...prev, botResponse]);
