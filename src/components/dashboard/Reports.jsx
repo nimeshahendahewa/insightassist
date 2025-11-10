@@ -47,16 +47,8 @@ const Reports = () => {
       icon: <FileText size={32} className="text-purple-600 dark:text-purple-400" />,
       color: 'bg-purple-100 dark:bg-purple-900/30',
       badgeColor: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300'
-    },
-    {
-      id: 4,
-      title: 'Leave Reports',
-      description: 'Employee leave ',
-      type: 'LEAVE',
-      icon: <FileText size={32} className="text-orange-600 dark:text-orange-400" />,
-      color: 'bg-orange-100 dark:bg-orange-900/30',
-      badgeColor: 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300'
     }
+   
   ];
 
   useEffect(() => {
@@ -439,7 +431,7 @@ const Reports = () => {
                     <option value="PERFORMANCE">Performance Report</option>
                     <option value="FINANCIAL">Financial Report</option>
                     <option value="TEAM">Team Report</option>
-                    <option value="LEAVE">Leave Report</option>
+                    
                   </select>
                 </div>
                 <div>
