@@ -4,8 +4,6 @@ import { useTheme } from '../contexts/ThemeContext'
 import {
   MenuIcon,
   BellIcon,
-  MoonIcon,
-  SunIcon,
   UserIcon,
   SearchIcon,
 } from 'lucide-react'
@@ -46,12 +44,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
           </div>
           <div className="flex items-center space-x-3">
            
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {darkMode ? <SunIcon size={20} /> : <MoonIcon size={20} />}
-            </button>
+            
             
             <button className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 relative">
               <BellIcon size={20} />
