@@ -7,9 +7,11 @@ import {
   UserIcon,
   SearchIcon,
 } from 'lucide-react'
+
 const Header = ({ sidebarOpen, setSidebarOpen }) => {
-  const { user} = useAuth()
+  const { user } = useAuth()
   const { darkMode, toggleDarkMode } = useTheme()
+
   return (
     <header className="bg-white dark:bg-gray-800 shadow-sm z-10 transition-colors duration-300">
       <div className="px-4 sm:px-6 lg:px-8">
@@ -44,8 +46,6 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
           </div>
           <div className="flex items-center space-x-3">
            
-            
-            
             <button className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 relative">
               <BellIcon size={20} />
               <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-red-500 border-2 border-white dark:border-gray-800"></span>
@@ -54,8 +54,16 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
             <div className="relative ml-3">
               <div className="flex items-center">
                 <div className="flex items-center bg-gray-100 dark:bg-gray-700 rounded-full p-1 pr-3">
-                  <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white">
-                    <UserIcon size={18} />
+                  <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white overflow-hidden">
+                    {user?.profileImage ? (
+                      <img 
+                        src={user.profileImage} 
+                        alt="Profile" 
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <UserIcon size={18} />
+                    )}
                   </div>
                   <div className="ml-2">
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
@@ -71,4 +79,5 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
     </header>
   )
 }
+
 export default Header

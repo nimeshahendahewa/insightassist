@@ -78,11 +78,15 @@ export const AuthProvider = ({ children }) => {
       return false
     }
   }
+
+  const updateUser = (updatedUserData) => {
+    setUser(updatedUserData)
+    localStorage.setItem('User', JSON.stringify(updatedUserData))
+  }
     
   const logout = () => {
     setUser(null)
     localStorage.removeItem('User')
-    // Use navigate instead of window.location.href
     navigate('/login')
   }
 
@@ -96,6 +100,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         error,
         setError,
+        updateUser,
       }}
     >
       {children}
