@@ -5,6 +5,7 @@ import { ThemeProvider } from './contexts/ThemeContext'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Dashboard from './pages/Dashboard'
+import ForgotPassword from './components/ForgotPassword'
 
 
 
@@ -37,6 +38,7 @@ function App() {
                 
               />
               <Route path="*" element={<Navigate to="/login" replace />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />  
             </Routes>
             
           </div>
