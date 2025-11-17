@@ -58,6 +58,12 @@ const Settings = () => {
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
     if (file) {
+      // Check file size (2MB limit)
+      if (file.size > 2 * 1024 * 1024) {
+        setMessage('Image size should be less than 2MB');
+        return;
+      }
+
       // Convert image to base64 for simple storage
       const reader = new FileReader();
       reader.onloadend = () => {
