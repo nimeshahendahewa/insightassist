@@ -224,11 +224,7 @@ const UpcomingMeetings = () => {
                     )}
                     <span>{meeting.location}</span>
                   </div>
-                  
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Users size={16} className="mr-3 text-gray-500" />
-                    <span>{meeting.participantsCount} participants</span>
-                  </div>
+                 
                 </div>
 
                 {/* Action Buttons */}
