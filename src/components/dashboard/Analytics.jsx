@@ -165,35 +165,26 @@ const Analytics = () => {
           <div className="space-y-4">
             {[
               {
-                team: 'Development Team',
+                team: 'Team A',
                 completion: '96%',
-                tasks: 145,
+                tasks: 20,
                 percentage: 96,
               },
               {
-                team: 'Design Team',
-                completion: '92%',
-                tasks: 89,
-                percentage: 92,
+                team: 'Team B',
+                completion:'92%',
+                tasks: 20,
+                percentage: 52,
               },
               {
-                team: 'Marketing Team',
+                team: 'Team C',
                 completion: '88%',
-                tasks: 67,
+                tasks: 20,
                 percentage: 88,
-              },
-              {
-                team: 'Research Team',
-                completion: '85%',
-                tasks: 42,
-                percentage: 85,
-              },
-              {
-                team: 'QA Team',
-                completion: '83%',
-                tasks: 56,
-                percentage: 83,
-              },
+              }
+              
+            
+             
             ].map((item, index) => (
               <div key={index} className="flex items-center">
                 <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mr-3">
@@ -254,36 +245,26 @@ const Analytics = () => {
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {[
-                  {
-                    project: 'Mobile App Redesign',
-                    progress: '85%',
-                    deadline: 'Dec 15, 2024',
-                    status: 'on-track',
-                  },
+                  
                   {
                     project: 'API Integration',
                     progress: '92%',
-                    deadline: 'Dec 10, 2024',
+                    deadline: 'Dec 10, 2025',
                     status: 'ahead',
                   },
                   {
                     project: 'Dashboard Analytics',
                     progress: '78%',
-                    deadline: 'Dec 20, 2024',
+                    deadline: 'Dec 20, 2025',
                     status: 'on-track',
                   },
                   {
                     project: 'Database Migration',
                     progress: '65%',
-                    deadline: 'Dec 18, 2024',
+                    deadline: 'Dec 18, 2025',
                     status: 'at-risk',
-                  },
-                  {
-                    project: 'Security Audit',
-                    progress: '45%',
-                    deadline: 'Dec 12, 2024',
-                    status: 'delayed',
-                  },
+                  }
+                 
                 ].map((item, index) => (
                   <tr key={index}>
                     <td className="px-3 py-3 text-sm font-medium text-gray-900 dark:text-white">
