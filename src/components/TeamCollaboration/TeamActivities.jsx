@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Activity, User, Calendar, MessageSquare, FileText, CheckCircle, Clock, AlertCircle, MoreVertical, Plus } from 'lucide-react';
+import { ArrowLeft, Activity, User, Calendar, MessageSquare, FileText, CheckCircle, AlertCircle,Plus } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 const TeamActivities = () => {

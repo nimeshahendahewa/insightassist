@@ -8,8 +8,6 @@ import Dashboard from './pages/Dashboard'
 import ForgotPassword from './components/ForgotPassword'
 
 
-
-
 //import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {

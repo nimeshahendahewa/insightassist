@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, FileText, Download, Plus, Trash2, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, FileText, Download, Plus, Trash2,} from 'lucide-react';
 import reportService from '../../services/reportService';
 import { useAuth } from '../../contexts/AuthContext';
-import { useTheme } from '../../contexts/ThemeContext'; 
 
 const Reports = () => {
   const navigate = useNavigate();
