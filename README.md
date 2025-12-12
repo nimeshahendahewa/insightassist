@@ -1,70 +1,84 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# InsightAssist (Frontend)
 
-## Available Scripts
+Lightweight React frontend for InsightAssist — a team collaboration and reporting dashboard. This repository contains the UI-only client built with React, Tailwind CSS (dev), and React Router. It expects a running backend API (see Backend section).
 
-In the project directory, you can run:
+**Quick Start**
 
-### `npm start`
+Prerequisites:
+- Node.js 18+ (recommended)
+- npm 9+ or yarn
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Install dependencies:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+```
 
-### `npm test`
+Run in development:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm start
+```
 
-### `npm run build`
+Build for production:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Run tests:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm test
+```
 
-### `npm run eject`
+**Environment**
+Create a `.env` file in the project root (or use your host's environment). The frontend expects an API base URL variable. Example:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+REACT_APP_API_BASE_URL=http://localhost:5000
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Use the correct backend address/port matching your backend server.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Backend**
+This frontend is designed to work with the InsightAssist backend. Backend source and instructions are in the repository:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+https://github.com/nimeshahendahewa/insightassist-backend.git
 
-## Learn More
+Clone and run the backend, then set `REACT_APP_API_BASE_URL` to the backend host so the frontend can communicate with it.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Project Structure (important files)**
+- `src/` — React source files
+	- `components/` — UI components (Chatbot, Header, Sidebar, Dashboard pages, Team collaboration components)
+	- `contexts/` — React contexts for auth, theme, notifications
+	- `pages/` — `Dashboard`, `Login`, `Signup`
+	- `services/` — API integration helpers (e.g., `reportService.js`, `teamCollaborationService.js`)
+- `public/` — static public assets
+- `build/` — production build output (generated)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Key npm scripts**
+- `start` — Runs the app in development mode (`react-scripts start`)
+- `build` — Bundles the app for production (`react-scripts build`)
+- `test` — Runs the test suite (`react-scripts test`)
+- `eject` — Ejects CRA config (`react-scripts eject`)
 
-### Code Splitting
+**Dependencies**
+This project uses React 19, React Router, Axios for HTTP, and Tailwind CSS (dev dependency). See `package.json` for full versions.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Deployment**
+1. Set `REACT_APP_API_BASE_URL` to the production backend URL.
+2. Run `npm run build` and serve the generated `build/` folder using a static host (Netlify, Vercel, GitHub Pages with proper config, or a Node/static server).
 
-### Analyzing the Bundle Size
+**Contributing**
+- Fork and open a PR with a clear description of changes.
+- Keep UI changes small and include screenshots if the change is visual.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Notes & Next Steps**
+- Add a small `.env.example` file documenting required env variables.
+- Add CI to run tests and build the app on push.
 
-### Making a Progressive Web App
+**License**
+This project does not include a license file. Add a license (e.g., MIT) if you want to permit reuse.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
