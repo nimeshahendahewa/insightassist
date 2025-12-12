@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Calendar, Clock, Users, MapPin, Video, Plus } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, MapPin, Video, Plus } from 'lucide-react';
 import teamCollaborationService from '../../services/teamCollaborationService';
 
 
@@ -156,7 +156,7 @@ const UpcomingMeetings = () => {
             </div>
           <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
               <Plus size={16} className="mr-2" />
-              Manage Meeting
+              Record Actions
             </button>
           </div>
         </div>
@@ -224,11 +224,7 @@ const UpcomingMeetings = () => {
                     )}
                     <span>{meeting.location}</span>
                   </div>
-                  
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Users size={16} className="mr-3 text-gray-500" />
-                    <span>{meeting.participantsCount} participants</span>
-                  </div>
+                 
                 </div>
 
                 {/* Action Buttons */}

@@ -14,6 +14,7 @@ import TeamActivities from '../components/TeamCollaboration/TeamActivities'
 import UpcomingMeetings from '../components/TeamCollaboration/UpcomingMeetings'
 import CollaborationSchedule from '../components/TeamCollaboration/CollaborationSchedule'
 import Deadlines from '../components/TeamCollaboration/Deadlines'
+import Chatbot from '../components/Chatbot'
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -50,8 +51,11 @@ const Dashboard = () => {
             <Route path="teams/:teamId/deadlines" element={<Deadlines />} />
             
             <Route path="*" element={<Navigate to="/dashboard/analytics" replace />} />
+
+
           </Routes>
         </main>
+        <Chatbot />
       </div>
     </div>
   )

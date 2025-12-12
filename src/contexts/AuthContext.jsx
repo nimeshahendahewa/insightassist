@@ -1,20 +1,20 @@
 import React, { useEffect, useState, createContext, useContext } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const AuthContext = createContext(undefined)
-
-
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [error, setError] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('insightAssistUser')
+    const savedUser = localStorage.getItem('User')
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser))
       } catch (e) {
-        localStorage.removeItem('insightAssistUser')
+        localStorage.removeItem('User')
       }
     }
   }, [])
@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
       if (response.ok) {
         const userData = await response.json()
         setUser(userData)
-        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
+        localStorage.setItem('User', JSON.stringify(userData))
         return true
       } else {
         const errorData = await response.json()
@@ -47,8 +47,7 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  
-   const signup = async (password, name, email) => {
+  const signup = async (password, name, email) => {
     setError(null)
     
     try {
@@ -67,7 +66,7 @@ export const AuthProvider = ({ children }) => {
       if (response.ok) {
         const userData = await response.json()
         setUser(userData)
-        localStorage.setItem('insightAssistUser', JSON.stringify(userData))
+        localStorage.setItem('User', JSON.stringify(userData))
         return true
       } else {
         const errorData = await response.json()
@@ -79,14 +78,17 @@ export const AuthProvider = ({ children }) => {
       return false
     }
   }
-    
+
+  const updateUser = (updatedUserData) => {
+    setUser(updatedUserData)
+    localStorage.setItem('User', JSON.stringify(updatedUserData))
+  }
     
   const logout = () => {
     setUser(null)
-    localStorage.removeItem('insightAssistUser')
-     window.location.href = '/login'
+    localStorage.removeItem('User')
+    navigate('/login')
   }
-
 
   return (
     <AuthContext.Provider
@@ -98,6 +100,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         error,
         setError,
+        updateUser,
       }}
     >
       {children}

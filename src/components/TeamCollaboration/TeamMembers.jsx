@@ -10,6 +10,7 @@ const TeamMembers = () => {
   const [filteredMembers, setFilteredMembers] = useState([]);
   const [currentTeam, setCurrentTeam] = useState('All Teams');
   const [loading, setLoading] = useState(true);
+  
 
   // Get team from URL query parameters
   useEffect(() => {
@@ -46,8 +47,10 @@ const TeamMembers = () => {
       console.error('Error fetching team members:', error);
     } finally {
       setLoading(false);
+      
     }
   };
+
 
   const handleBack = () => {
     navigate(-1);
@@ -58,8 +61,18 @@ const TeamMembers = () => {
       case 'Team A': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300';
       case 'Team B': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       case 'Team C': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
+      case 'Team D': return 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300';
       default: return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
     }
+  };
+
+  const getProfileImage = (member) => {
+    // Use the profileImage from user object if available
+    if (member.user.profileImage) {
+      return member.user.profileImage;
+    }
+    // Fallback to default image
+    return 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png';
   };
 
   if (loading) {
@@ -95,45 +108,41 @@ const TeamMembers = () => {
                   : `Members of ${currentTeam}`
                 }
               </p>
-              
             </div>
-            
           </div>
-         
           
-          {/* Team Badge */}
+          {/* Team Badge and Actions */}
           <div className="flex items-center space-x-3">
+
+            
             <div className={`px-4 py-2 rounded-full ${getTeamBadgeColor(currentTeam)} font-medium`}>
               <div className="flex items-center">
                 <Users size={16} className="mr-2" />
                 {currentTeam}
+              </div>
             </div>
-          </div>
-           <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            
+            <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
               <Plus size={16} className="mr-2" />
-              Manage Member
+              Record Actions
             </button>
           </div>
         </div>
 
-
-
-        {/* Members Count */}
-        <div className="mb-6">
-          <p className="text-gray-600 dark:text-gray-400">
-            Showing {filteredMembers.length} member{filteredMembers.length !== 1 ? 's' : ''}
-          </p>
-        </div>
-
+      
+        
         {/* Team Members Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredMembers.map(member => (
             <div key={member.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
               <div className="flex items-center mb-4">
                 <img
-                  src={member.user.photo || 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png'}
+                  src={getProfileImage(member)}
                   alt={member.user.name}
-                  className="w-16 h-16 rounded-full object-cover mr-4"
+                  className="w-16 h-16 rounded-full object-cover mr-4 border-2 border-gray-200 dark:border-gray-600"
+                  onError={(e) => {
+                    e.target.src = 'https://static.vecteezy.com/system/resources/previews/019/879/186/non_2x/user-icon-on-transparent-background-free-png.png';
+                  }}
                 />
                 <div>
                   <h2 className="text-xl font-semibold text-gray-800 dark:text-white">{member.user.name}</h2>
@@ -177,6 +186,7 @@ const TeamMembers = () => {
                 : `No members found in ${currentTeam}.`
               }
             </p>
+            
           </div>
         )}
       </div>

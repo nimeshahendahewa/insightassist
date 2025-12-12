@@ -105,12 +105,12 @@ const Login = () => {
               <div className="flex items-center">
               </div>
               <div className="text-sm">
-                <a
-                  href="http://localhost:3000/login"
-                  className="font-medium text-blue-700 hover:text-blue-600 "
+                <Link
+                  to="/forgot-password"
+                  className="font-medium text-blue-700 hover:text-blue-600"
                 >
                   Forgot password?
-                </a>
+                </Link>
               </div>
             </div>
             <div>

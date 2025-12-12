@@ -12,7 +12,7 @@ const TeamCollaboration = () => {
   const [deadlinesCount, setDeadlinesCount] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
   const [teamFilter, setTeamFilter] = useState('All Team');
-  const [teams, setTeams] = useState(['All Team', 'Team A', 'Team B', 'Team C']);
+  const [teams, setTeams] = useState(['All Team', 'Team A', 'Team B', 'Team C', 'Team D']);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
